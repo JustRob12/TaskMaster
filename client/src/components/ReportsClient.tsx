@@ -47,6 +47,7 @@ import {
 import { AddCompanyModal } from "./AddCompanyModal";
 import { DashboardShell } from "./DashboardShell";
 import { OptionBadge, PriorityFlag } from "./TaskBits";
+import { mondayOf, WeekPicker } from "./WeekPicker";
 
 interface ReportsClientProps {
   initialCompanies: Company[];
@@ -54,7 +55,7 @@ interface ReportsClientProps {
   userEmail?: string | null;
 }
 
-type PeriodKey = "this_week" | "last_week" | "this_month" | "last_month" | "last_30" | "this_quarter" | "this_year" | "all" | "custom";
+type PeriodKey = "week" | "this_week" | "last_week" | "this_month" | "last_month" | "last_30" | "this_quarter" | "this_year" | "all" | "custom";
 
 const PERIODS: { key: PeriodKey; label: string }[] = [
   { key: "this_week", label: "This week" },
@@ -66,6 +67,7 @@ const PERIODS: { key: PeriodKey; label: string }[] = [
   { key: "this_year", label: "This year" },
   { key: "all", label: "All time" },
   { key: "custom", label: "Custom range" },
+  { key: "week", label: "Selected week" },
 ];
 
 const QUICK_PERIODS: PeriodKey[] = ["this_week", "last_week", "this_month", "last_month"];
@@ -94,11 +96,13 @@ function daysBetween(a: string, b: string) {
   return Math.round((fromISO(b).getTime() - fromISO(a).getTime()) / 86400000);
 }
 
-function resolvePeriod(key: PeriodKey, customFrom: string, customTo: string): { from: string | null; to: string | null } {
+function resolvePeriod(key: PeriodKey, customFrom: string, customTo: string, weekStart: string): { from: string | null; to: string | null } {
   const now = new Date();
   const y = now.getFullYear();
   const m = now.getMonth();
   switch (key) {
+    case "week":
+      return { from: weekStart, to: addDaysISO(weekStart, 6) };
     case "this_week":
     case "last_week": {
       const mondayOffset = (now.getDay() + 6) % 7; // weeks start on Monday
@@ -125,8 +129,16 @@ function resolvePeriod(key: PeriodKey, customFrom: string, customTo: string): { 
   }
 }
 
-/** The date a brief "belongs" to for period filtering: its End Date, else the day it was created. */
-function referenceDate(t: TaskItem) {
+/**
+ * The date a brief "belongs" to for period filtering:
+ * - completed briefs → the day they were completed (so "This week" lists everything finished this week)
+ * - open briefs → their End Date, else the day they were created.
+ */
+function referenceDate(t: TaskItem, done: boolean) {
+  if (done) {
+    const completedDay = tsToLocalISO(t.completed_at);
+    if (completedDay) return completedDay;
+  }
   return t.end_date ?? (tsToLocalISO(t.created_at) as string);
 }
 
@@ -275,7 +287,7 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
   useEffect(() => {
     try {
       const stored = localStorage.getItem(PERIOD_STORAGE_KEY) as PeriodKey | null;
-      if (stored && PERIODS.some((p) => p.key === stored)) {
+      if (stored && stored !== "week" && PERIODS.some((p) => p.key === stored)) {
         void Promise.resolve().then(() => setPeriodState(stored));
       }
     } catch {
@@ -293,6 +305,12 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
   }
   const [customFrom, setCustomFrom] = useState(() => addDaysISO(todayISO(), -29));
   const [customTo, setCustomTo] = useState(() => todayISO());
+  const [weekStart, setWeekStart] = useState(() => mondayOf(todayISO()));
+
+  function selectWeek(monday: string) {
+    setWeekStart(monday);
+    setPeriod("week");
+  }
 
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -380,7 +398,7 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
     [statusMap]
   );
 
-  const range = useMemo(() => resolvePeriod(period, customFrom, customTo), [period, customFrom, customTo]);
+  const range = useMemo(() => resolvePeriod(period, customFrom, customTo, weekStart), [period, customFrom, customTo, weekStart]);
   const periodLabel = useMemo(() => {
     if (!range.from && !range.to) return "All time";
     return `${formatLongDate(range.from)} – ${formatLongDate(range.to)}`;
@@ -389,12 +407,12 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
   const scoped = useMemo(
     () =>
       tasks.filter((t) => {
-        const ref = referenceDate(t);
+        const ref = referenceDate(t, isDone(t));
         if (range.from && ref < range.from) return false;
         if (range.to && ref > range.to) return false;
         return true;
       }),
-    [tasks, range]
+    [tasks, range, isDone]
   );
 
   /* ---------- KPIs ---------- */
@@ -523,20 +541,6 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
     }
     return { all: scoped.length, completed, open, overdue };
   }, [scoped, isDone]);
-
-  /* ---------- Period summary ---------- */
-  const completedInPeriod = useMemo(
-    () =>
-      tasks.filter((t) => {
-        if (!isDone(t)) return false;
-        const d = tsToLocalISO(t.completed_at);
-        if (!d) return false;
-        if (range.from && d < range.from) return false;
-        if (range.to && d > range.to) return false;
-        return true;
-      }).length,
-    [tasks, isDone, range]
-  );
 
   /* ---------- Detail table ---------- */
   const tableRows = useMemo(() => {
@@ -691,7 +695,7 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
           <div className="flex flex-col gap-4 print:hidden lg:flex-row lg:items-end lg:justify-between">
             <div>
               <h2 className="text-2xl font-semibold tracking-tight text-[#0F172A]">
-                {period === "this_week" || period === "last_week" ? "Weekly Briefs Report" : "Briefs Report"}
+                {period === "week" || period === "this_week" || period === "last_week" ? "Weekly Briefs Report" : "Briefs Report"}
               </h2>
               <p className="mt-1 text-sm text-[#64748B]">
                 <span className="font-medium text-[#0F172A]">{activeCompany.name}</span> · {periodLabel}
@@ -718,14 +722,15 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
                   );
                 })}
               </div>
+              <WeekPicker weekStart={weekStart} active={period === "week"} onChange={selectWeek} />
               <select
-                value={QUICK_PERIODS.includes(period) ? "" : period}
+                value={QUICK_PERIODS.includes(period) || period === "week" ? "" : period}
                 onChange={(e) => e.target.value && setPeriod(e.target.value as PeriodKey)}
                 aria-label="More periods"
-                className={`${controlClass} ${QUICK_PERIODS.includes(period) ? "text-[#64748B]" : "border-[#BFDBFE] text-[#2563EB]"}`}
+                className={`${controlClass} ${QUICK_PERIODS.includes(period) || period === "week" ? "text-[#64748B]" : "border-[#BFDBFE] text-[#2563EB]"}`}
               >
                 <option value="">More periods…</option>
-                {PERIODS.filter((p) => !QUICK_PERIODS.includes(p.key)).map((p) => (
+                {PERIODS.filter((p) => !QUICK_PERIODS.includes(p.key) && p.key !== "week").map((p) => (
                   <option key={p.key} value={p.key}>
                     {p.label}
                   </option>
@@ -763,7 +768,7 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
           )}
 
           <p className="text-[11px] text-[#94A3B8] print:text-[10px]">
-            Briefs are counted in a period by their End Date (or created date when no End Date is set).
+            Completed briefs are counted in the period they were completed. Open briefs are counted by their End Date (or created date when no End Date is set).
           </p>
 
           {/* Period summary */}
@@ -777,10 +782,10 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-[#0F172A]">
                 {kpis.total === 0 ? (
-                  <>No briefs are scheduled in this period.</>
+                  <>No briefs in this period.</>
                 ) : (
                   <>
-                    <strong>{kpis.total}</strong> brief{kpis.total === 1 ? "" : "s"} scheduled ·{" "}
+                    <strong>{kpis.total}</strong> brief{kpis.total === 1 ? "" : "s"} in this period ·{" "}
                     <strong className="text-emerald-700">{kpis.done}</strong> completed ({kpis.rate}%) ·{" "}
                     <strong>{kpis.open}</strong> still open
                     {kpis.overdue > 0 && (
@@ -790,10 +795,7 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
                     )}
                     {kpis.onTimeRate != null && <> · {kpis.onTimeRate}% delivered on time</>}.
                   </>
-                )}{" "}
-                <span className="text-[#475569]">
-                  {completedInPeriod} brief{completedInPeriod === 1 ? " was" : "s were"} marked complete during this period.
-                </span>
+                )}
               </p>
             </section>
           )}

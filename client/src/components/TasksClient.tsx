@@ -484,11 +484,18 @@ export function TasksClient({
   async function handleMoveStatus(statusId: string, direction: -1 | 1) {
     const ordered = sortStatuses(taskStatuses);
     const index = ordered.findIndex((s) => s.id === statusId);
-    const swapIndex = index + direction;
-    if (index < 0 || swapIndex < 0 || swapIndex >= ordered.length) return;
+    await handleReorderStatus(statusId, index + direction);
+  }
+
+  /** Move a status column to a new index (drag-and-drop or ← → menu) and save the order. */
+  async function handleReorderStatus(statusId: string, toIndex: number) {
+    const ordered = sortStatuses(taskStatuses);
+    const index = ordered.findIndex((s) => s.id === statusId);
+    if (index < 0 || toIndex < 0 || toIndex >= ordered.length || toIndex === index) return;
 
     const reordered = [...ordered];
-    [reordered[index], reordered[swapIndex]] = [reordered[swapIndex], reordered[index]];
+    const [moved] = reordered.splice(index, 1);
+    reordered.splice(toIndex, 0, moved);
     const withPositions = reordered.map((s, i) => ({ ...s, position: i }));
     const changed = withPositions.filter(
       (s) => ordered.find((o) => o.id === s.id)?.position !== s.position
@@ -825,6 +832,7 @@ export function TasksClient({
               onDeleteStatus={(id) => handleDeleteOption("task_statuses", id)}
               onUpdateStatus={handleUpdateStatus}
               onMoveStatus={handleMoveStatus}
+              onReorderStatus={handleReorderStatus}
             />
           )}
 

@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  GripVertical,
   Circle,
   Loader2,
   MoreHorizontal,
@@ -47,6 +48,7 @@ interface TaskBoardProps {
     patch: Partial<Pick<TaskOption, "is_complete" | "color">>
   ) => Promise<void>;
   onMoveStatus: (statusId: string, direction: -1 | 1) => Promise<void>;
+  onReorderStatus: (statusId: string, toIndex: number) => Promise<void>;
 }
 
 interface DropTarget {
@@ -71,6 +73,7 @@ export function TaskBoard({
   onDeleteStatus,
   onUpdateStatus,
   onMoveStatus,
+  onReorderStatus,
 }: TaskBoardProps) {
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [dropTarget, setDropTarget] = useState<DropTarget | null>(null);
@@ -78,6 +81,21 @@ export function TaskBoard({
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
   const [panning, setPanning] = useState(false);
+  // Status column drag-and-drop (hold the column header and drag)
+  const [draggingColumnId, setDraggingColumnId] = useState<string | null>(null);
+  const [columnInsertIndex, setColumnInsertIndex] = useState<number | null>(null);
+
+  function finishColumnDrop() {
+    const id = draggingColumnId;
+    const insert = columnInsertIndex;
+    setDraggingColumnId(null);
+    setColumnInsertIndex(null);
+    if (!id || insert == null) return;
+    const from = taskStatuses.findIndex((st) => st.id === id);
+    if (from < 0) return;
+    const to = insert > from ? insert - 1 : insert;
+    if (to !== from) void onReorderStatus(id, to);
+  }
 
   // Show/hide the ‹ › buttons depending on scroll position and board width
   useEffect(() => {
@@ -109,7 +127,7 @@ export function TaskBoard({
   function handlePanStart(e: React.MouseEvent<HTMLDivElement>) {
     if (e.button !== 0) return;
     const target = e.target as HTMLElement;
-    if (target.closest("[data-board-card], button, input, textarea, select, a, [role='menu']")) return;
+    if (target.closest("[data-board-card], [data-column-handle], button, input, textarea, select, a, [role='menu']")) return;
     const el = scrollerRef.current;
     if (!el) return;
     const startX = e.clientX;
@@ -136,7 +154,7 @@ export function TaskBoard({
   // While dragging a card near the edge, auto-scroll the board
   function handleEdgeAutoScroll(e: React.DragEvent<HTMLDivElement>) {
     const el = scrollerRef.current;
-    if (!el || !draggingId) return;
+    if (!el || (!draggingId && !draggingColumnId)) return;
     const rect = el.getBoundingClientRect();
     const edge = 80;
     if (e.clientX < rect.left + edge) el.scrollLeft -= 16;
@@ -241,17 +259,31 @@ export function TaskBoard({
         {columns.map(({ id, status }, colIndex) => {
           const colTasks = grouped.get(id) ?? [];
           const isDropCol = dropTarget?.columnId === id;
+          const statusIndex = status ? taskStatuses.findIndex((st) => st.id === status.id) : -1;
+          const isDraggedColumn = draggingColumnId === id;
           return (
+            <div key={id} className="flex items-start gap-4">
+            {draggingColumnId && columnInsertIndex === statusIndex && statusIndex >= 0 && (
+              <div className="w-1 shrink-0 self-stretch rounded-full bg-[#2563EB]" aria-hidden="true" />
+            )}
             <section
               key={id}
               aria-label={status?.name ?? "No Status"}
-              className={`flex max-h-[calc(100vh-15rem)] w-[18rem] shrink-0 flex-col rounded-xl border bg-white transition-colors ${
+              className={`flex max-h-[calc(100vh-15rem)] w-[18rem] shrink-0 flex-col rounded-xl border bg-white transition-[colors,opacity] ${
                 isDropCol ? "border-[#2563EB] ring-2 ring-[#BFDBFE]" : "border-[#E2E8F0]"
-              }`}
+              } ${isDraggedColumn ? "opacity-40" : ""}`}
               style={{
                 backgroundImage: getStatusTint(status?.color ?? "slate", isDropCol ? 0.24 : 0.16, isDropCol ? 0.08 : 0.04),
               }}
               onDragOver={(e) => {
+                if (draggingColumnId) {
+                  if (statusIndex < 0) return; // can't drop before "No Status"
+                  e.preventDefault();
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  const next = e.clientX > rect.left + rect.width / 2 ? statusIndex + 1 : statusIndex;
+                  if (next !== columnInsertIndex) setColumnInsertIndex(next);
+                  return;
+                }
                 if (!draggingId) return;
                 e.preventDefault();
                 if (dropTarget?.columnId !== id) {
@@ -260,11 +292,26 @@ export function TaskBoard({
               }}
               onDrop={(e) => {
                 e.preventDefault();
+                if (draggingColumnId) {
+                  finishColumnDrop();
+                  return;
+                }
                 handleDrop(id);
               }}
             >
               <ColumnHeader
                 status={status}
+                onColumnDragStart={(e) => {
+                  if (!status) return;
+                  e.dataTransfer.effectAllowed = "move";
+                  e.dataTransfer.setData("text/plain", `status:${status.id}`);
+                  setDraggingColumnId(status.id);
+                  setColumnInsertIndex(statusIndex);
+                }}
+                onColumnDragEnd={() => {
+                  setDraggingColumnId(null);
+                  setColumnInsertIndex(null);
+                }}
                 count={colTasks.length}
                 isFirst={colIndex === (showNoStatus ? 1 : 0)}
                 isLast={colIndex === columns.length - 1}
@@ -332,6 +379,12 @@ export function TaskBoard({
                 Add task
               </button>
             </section>
+            {draggingColumnId &&
+              statusIndex === taskStatuses.length - 1 &&
+              columnInsertIndex === taskStatuses.length && (
+                <div className="w-1 shrink-0 self-stretch rounded-full bg-[#2563EB]" aria-hidden="true" />
+              )}
+            </div>
           );
         })}
 
@@ -439,6 +492,8 @@ function BoardCard({
 
 function ColumnHeader({
   status,
+  onColumnDragStart,
+  onColumnDragEnd,
   count,
   isFirst,
   isLast,
@@ -448,6 +503,8 @@ function ColumnHeader({
   onMove,
 }: {
   status: TaskOption | null;
+  onColumnDragStart: (e: DragEvent<HTMLDivElement>) => void;
+  onColumnDragEnd: () => void;
   count: number;
   isFirst: boolean;
   isLast: boolean;
@@ -487,7 +544,17 @@ function ColumnHeader({
   }
 
   return (
-    <div className="flex items-center justify-between gap-2 px-3 pt-3 pb-2" ref={ref}>
+    <div
+      ref={ref}
+      data-column-handle
+      draggable={Boolean(status) && !editing && !menuOpen}
+      onDragStart={onColumnDragStart}
+      onDragEnd={onColumnDragEnd}
+      title={status && !editing ? "Hold and drag to reorder" : undefined}
+      className={`flex items-center justify-between gap-2 rounded-t-xl px-3 pt-3 pb-2 ${
+        status && !editing ? "cursor-grab active:cursor-grabbing" : ""
+      }`}
+    >
       {editing && status ? (
         <input
           autoFocus
@@ -504,7 +571,13 @@ function ColumnHeader({
           className="min-w-0 flex-1 rounded-md border border-[#2563EB] bg-white px-2 py-0.5 text-xs font-semibold text-[#0F172A] focus:outline-none"
         />
       ) : (
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="group/handle flex min-w-0 items-center gap-2">
+          {status && (
+            <GripVertical
+              aria-hidden="true"
+              className="-ml-1.5 h-3.5 w-3.5 shrink-0 text-[#94A3B8] opacity-40 transition-opacity group-hover/handle:opacity-100"
+            />
+          )}
           <span
             className={`h-2 w-2 shrink-0 rounded-full ${
               status ? getOptionDotClass(status.color) : "bg-slate-400"
