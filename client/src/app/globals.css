@@ -1,8 +1,124 @@
 @import "tailwindcss";
 
+/* Class-based dark mode: <html class="dark"> (set by the theme toggle). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Theme colors ----------
+   Every UI color goes through a --tm-* variable so light/dark switch together.
+   Names keep the original light hex so classes stay readable (e.g. text-[var(--tm-64748b)]). */
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
+  --tm-surface: #FFFFFF;
+  --tm-ink: #0F172A;
+  --tm-0f172a: #0F172A;
+  --tm-1e293b: #1E293B;
+  --tm-334155: #334155;
+  --tm-475569: #475569;
+  --tm-64748b: #64748B;
+  --tm-94a3b8: #94A3B8;
+  --tm-cbd5e1: #CBD5E1;
+  --tm-e2e8f0: #E2E8F0;
+  --tm-f1f5f9: #F1F5F9;
+  --tm-f8fafc: #F8FAFC;
+  --tm-2563eb: #2563EB;
+  --tm-1d4ed8: #1D4ED8;
+  --tm-eff6ff: #EFF6FF;
+  --tm-dbeafe: #DBEAFE;
+  --tm-bfdbfe: #BFDBFE;
+  --tm-059669: #059669;
+  --background: var(--tm-surface);
+  --foreground: var(--tm-0f172a);
+  color-scheme: light;
+}
+
+/* Dark colors apply on screen only — printing always uses the light theme. */
+@media screen {
+  .dark {
+    --tm-surface: #0F172A;
+    --tm-ink: #334155;
+    --tm-0f172a: #F1F5F9;
+    --tm-1e293b: #475569;
+    --tm-334155: #E2E8F0;
+    --tm-475569: #CBD5E1;
+    --tm-64748b: #94A3B8;
+    --tm-94a3b8: #64748B;
+    --tm-cbd5e1: #3B4A61;
+    --tm-e2e8f0: #263449;
+    --tm-f1f5f9: #1E293B;
+    --tm-f8fafc: #0B1222;
+    --tm-2563eb: #3B82F6;
+    --tm-1d4ed8: #2563EB;
+    --tm-eff6ff: #172554;
+    --tm-dbeafe: #1E3A8A;
+    --tm-bfdbfe: #1E40AF;
+    --tm-059669: #34D399;
+    color-scheme: dark;
+
+    /* Neutral + status tints used by badges, hovers and alerts */
+    --color-slate-50: #0B1222;
+    --color-slate-100: #1E293B;
+    --color-slate-200: #263449;
+    --color-slate-300: #3B4A61;
+    --color-red-50: #2E1D2E;
+    --color-red-100: #402130;
+    --color-red-200: #5B2633;
+    --color-red-300: #762C36;
+    --color-emerald-50: #0F2E36;
+    --color-emerald-100: #0F3B3D;
+    --color-emerald-200: #0F4E48;
+    --color-emerald-300: #0F6252;
+    --color-amber-50: #2F2A26;
+    --color-amber-100: #423523;
+    --color-amber-200: #5D451F;
+    --color-amber-300: #79551C;
+    --color-rose-50: #2F1D31;
+    --color-rose-100: #412035;
+    --color-rose-200: #5D253C;
+    --color-rose-300: #782942;
+    --color-purple-50: #242047;
+    --color-purple-100: #312557;
+    --color-purple-200: #432C70;
+    --color-purple-300: #553488;
+    --color-indigo-50: #1B2246;
+    --color-indigo-100: #212856;
+    --color-indigo-200: #2C326E;
+    --color-indigo-300: #363B86;
+    --color-teal-50: #102E3B;
+    --color-teal-100: #103A45;
+    --color-teal-200: #114E54;
+    --color-teal-300: #116163;
+    --color-blue-50: #152647;
+    --color-blue-100: #192F57;
+    --color-blue-200: #1E3B6F;
+    --color-blue-300: #234888;
+  }
+
+  .dark .text-slate-600 {
+    color: #CBD5E1;
+  }
+  .dark .text-red-600, .dark .text-red-700, .dark .text-red-800, .dark .hover\:text-red-600:hover, .dark .hover\:text-red-700:hover, .dark .hover\:text-red-800:hover {
+    color: #FCA5A5;
+  }
+  .dark .text-emerald-600, .dark .text-emerald-700, .dark .text-emerald-800, .dark .hover\:text-emerald-600:hover, .dark .hover\:text-emerald-700:hover, .dark .hover\:text-emerald-800:hover {
+    color: #6EE7B7;
+  }
+  .dark .text-amber-600, .dark .text-amber-700, .dark .text-amber-800, .dark .hover\:text-amber-600:hover, .dark .hover\:text-amber-700:hover, .dark .hover\:text-amber-800:hover {
+    color: #FCD34D;
+  }
+  .dark .text-rose-600, .dark .text-rose-700, .dark .text-rose-800, .dark .hover\:text-rose-600:hover, .dark .hover\:text-rose-700:hover, .dark .hover\:text-rose-800:hover {
+    color: #FDA4AF;
+  }
+  .dark .text-purple-600, .dark .text-purple-700, .dark .text-purple-800, .dark .hover\:text-purple-600:hover, .dark .hover\:text-purple-700:hover, .dark .hover\:text-purple-800:hover {
+    color: #D8B4FE;
+  }
+  .dark .text-indigo-600, .dark .text-indigo-700, .dark .text-indigo-800, .dark .hover\:text-indigo-600:hover, .dark .hover\:text-indigo-700:hover, .dark .hover\:text-indigo-800:hover {
+    color: #A5B4FC;
+  }
+  .dark .text-teal-600, .dark .text-teal-700, .dark .text-teal-800, .dark .hover\:text-teal-600:hover, .dark .hover\:text-teal-700:hover, .dark .hover\:text-teal-800:hover {
+    color: #5EEAD4;
+  }
+  .dark .text-blue-600, .dark .text-blue-700, .dark .text-blue-800, .dark .hover\:text-blue-600:hover, .dark .hover\:text-blue-700:hover, .dark .hover\:text-blue-800:hover {
+    color: #93C5FD;
+  }
 }
 
 @theme inline {
@@ -14,6 +130,14 @@
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+/* Smooth switch between themes */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, fill 0.2s ease, stroke 0.2s ease !important;
 }
 
 @media print {
@@ -32,7 +156,7 @@ body {
 /* Visible horizontal scrollbar for the task board and table */
 .board-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 transparent;
+  scrollbar-color: var(--tm-cbd5e1) transparent;
 }
 .board-scroll::-webkit-scrollbar {
   height: 10px;
@@ -41,10 +165,10 @@ body {
   background: transparent;
 }
 .board-scroll::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--tm-cbd5e1);
   border-radius: 9999px;
-  border: 2px solid #ffffff;
+  border: 2px solid var(--tm-surface);
 }
 .board-scroll::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: var(--tm-94a3b8);
 }

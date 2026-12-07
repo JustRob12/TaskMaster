@@ -48,7 +48,7 @@ export function TaskListView({
     return (
       <div className="space-y-3">
         {Array.from({ length: 3 }).map((_, i) => (
-          <div key={i} className="space-y-2 rounded-xl border border-[#E2E8F0] p-3">
+          <div key={i} className="space-y-2 rounded-xl border border-[var(--tm-e2e8f0)] p-3">
             <div className="h-4 w-32 animate-pulse rounded bg-slate-200" />
             <div className="h-9 animate-pulse rounded bg-slate-100" />
             <div className="h-9 animate-pulse rounded bg-slate-100" />
@@ -71,8 +71,8 @@ export function TaskListView({
 
   if (tasks.length === 0 && taskStatuses.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-[#CBD5E1] px-4 py-12 text-center text-sm text-[#64748B]">
-        No deliverables yet. Use <span className="font-medium text-[#0F172A]">+ New task</span> to add your first one.
+      <div className="rounded-xl border border-dashed border-[var(--tm-cbd5e1)] px-4 py-12 text-center text-sm text-[var(--tm-64748b)]">
+        No deliverables yet. Use <span className="font-medium text-[var(--tm-0f172a)]">+ New task</span> to add your first one.
       </div>
     );
   }
@@ -82,7 +82,7 @@ export function TaskListView({
       {groups.map((g) => {
         const isCollapsed = collapsed[g.id] ?? false;
         return (
-          <section key={g.id} className="rounded-xl border border-[#E2E8F0] bg-white shadow-xs">
+          <section key={g.id} className="rounded-xl border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] shadow-xs">
             <button
               type="button"
               onClick={() => setCollapsed((p) => ({ ...p, [g.id]: !isCollapsed }))}
@@ -93,24 +93,24 @@ export function TaskListView({
               aria-expanded={!isCollapsed}
             >
               {isCollapsed ? (
-                <ChevronRight className="h-4 w-4 text-[#64748B]" />
+                <ChevronRight className="h-4 w-4 text-[var(--tm-64748b)]" />
               ) : (
-                <ChevronDown className="h-4 w-4 text-[#64748B]" />
+                <ChevronDown className="h-4 w-4 text-[var(--tm-64748b)]" />
               )}
               <span
                 className={`h-2.5 w-2.5 rounded-full ${
                   g.status ? getOptionDotClass(g.status.color) : "bg-slate-400"
                 }`}
               />
-              <span className="text-xs font-semibold tracking-wide text-[#0F172A] uppercase">
+              <span className="text-xs font-semibold tracking-wide text-[var(--tm-0f172a)] uppercase">
                 {g.status?.name ?? "No Status"}
               </span>
-              <span className="text-xs text-[#64748B]">{g.items.length}</span>
+              <span className="text-xs text-[var(--tm-64748b)]">{g.items.length}</span>
             </button>
 
             {!isCollapsed && (
-              <div className="border-t border-[#E2E8F0]">
-                <div className="hidden grid-cols-[minmax(0,1fr)_9rem_8rem_6rem_9rem] gap-3 border-b border-[#F1F5F9] px-3 py-1.5 text-[11px] font-medium text-[#94A3B8] md:grid">
+              <div className="border-t border-[var(--tm-e2e8f0)]">
+                <div className="hidden grid-cols-[minmax(0,1fr)_9rem_8rem_6rem_9rem] gap-3 border-b border-[var(--tm-f1f5f9)] px-3 py-1.5 text-[11px] font-medium text-[var(--tm-94a3b8)] md:grid">
                   <span className="pl-7">Deliverable</span>
                   <span>Brief Source</span>
                   <span>Type</span>
@@ -118,7 +118,7 @@ export function TaskListView({
                   <span>Start → End</span>
                 </div>
 
-                <ul className="divide-y divide-[#F1F5F9]">
+                <ul className="divide-y divide-[var(--tm-f1f5f9)]">
                   {g.items.map((task) => {
                     const done = isDoneStatus(task.status_id);
                     const due = getDueState(task, done);
@@ -131,7 +131,7 @@ export function TaskListView({
                           onKeyDown={(e) => {
                             if (e.key === "Enter") onOpenTask(task.id);
                           }}
-                          className="grid cursor-pointer grid-cols-1 gap-1.5 px-3 py-2 hover:bg-[#F8FAFC] focus:outline-none focus-visible:bg-[#EFF6FF] md:grid-cols-[minmax(0,1fr)_9rem_8rem_6rem_9rem] md:items-center md:gap-3"
+                          className="grid cursor-pointer grid-cols-1 gap-1.5 px-3 py-2 hover:bg-[var(--tm-f8fafc)] focus:outline-none focus-visible:bg-[var(--tm-eff6ff)] md:grid-cols-[minmax(0,1fr)_9rem_8rem_6rem_9rem] md:items-center md:gap-3"
                         >
                           <div className="flex min-w-0 items-center gap-2.5">
                             <button
@@ -141,7 +141,7 @@ export function TaskListView({
                                 onToggleComplete(task);
                               }}
                               aria-label={done ? "Mark as not complete" : "Mark as complete"}
-                              className="shrink-0 text-[#94A3B8] hover:text-emerald-600"
+                              className="shrink-0 text-[var(--tm-94a3b8)] hover:text-emerald-600"
                             >
                               {done ? (
                                 <CheckCircle2 className="h-4 w-4 text-emerald-500" />
@@ -151,7 +151,7 @@ export function TaskListView({
                             </button>
                             <span
                               className={`truncate text-sm font-medium ${
-                                done ? "text-[#64748B] line-through decoration-slate-300" : "text-[#0F172A]"
+                                done ? "text-[var(--tm-64748b)] line-through decoration-slate-300" : "text-[var(--tm-0f172a)]"
                               }`}
                             >
                               {task.deliverable_name}
@@ -179,7 +179,7 @@ export function TaskListView({
                                   ? "font-semibold text-red-600"
                                   : due === "today" || due === "soon"
                                     ? "font-medium text-amber-700"
-                                    : "text-[#64748B]"
+                                    : "text-[var(--tm-64748b)]"
                               }`}
                             >
                               {task.start_date || task.end_date
@@ -196,7 +196,7 @@ export function TaskListView({
                 <button
                   type="button"
                   onClick={() => onNewTask(g.id === NO_STATUS ? null : g.id)}
-                  className="flex w-full items-center gap-2 rounded-b-xl border-t border-[#F1F5F9] px-3 py-2 text-left text-xs font-medium text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+                  className="flex w-full items-center gap-2 rounded-b-xl border-t border-[var(--tm-f1f5f9)] px-3 py-2 text-left text-xs font-medium text-[var(--tm-64748b)] hover:bg-[var(--tm-f8fafc)] hover:text-[var(--tm-0f172a)]"
                 >
                   <Plus className="h-3.5 w-3.5" /> Add task
                 </button>

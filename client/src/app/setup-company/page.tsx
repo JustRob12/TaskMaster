@@ -87,21 +87,21 @@ export default function SetupCompanyPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8FAFC]">
+    <div className="flex min-h-screen flex-col bg-[var(--tm-f8fafc)]">
       {/* Page Header */}
-      <header className="border-b border-[#E2E8F0] bg-white">
+      <header className="border-b border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)]">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <Logo />
-            <span className="hidden h-4 w-px bg-[#E2E8F0] sm:inline-block" />
-            <span className="hidden rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-medium text-[#2563EB] sm:inline-block">
+            <span className="hidden h-4 w-px bg-[var(--tm-e2e8f0)] sm:inline-block" />
+            <span className="hidden rounded-full bg-[var(--tm-eff6ff)] px-2.5 py-0.5 text-xs font-medium text-[var(--tm-2563eb)] sm:inline-block">
               Company Setup
             </span>
           </div>
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#64748B] transition-colors hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] px-3 py-1.5 text-xs font-medium text-[var(--tm-64748b)] transition-colors hover:bg-[var(--tm-f8fafc)] hover:text-[var(--tm-0f172a)]"
           >
             <LogOut className="h-3.5 w-3.5" />
             <span>Sign out</span>
@@ -111,15 +111,15 @@ export default function SetupCompanyPage() {
 
       {/* Main Card */}
       <main className="flex flex-1 items-center justify-center px-4 py-10">
-        <div className="w-full max-w-lg rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
-          <div className="border-b border-[#E2E8F0] pb-5">
-            <p className="text-xs font-semibold tracking-wider text-[#2563EB] uppercase">
+        <div className="w-full max-w-lg rounded-xl border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] p-6 shadow-sm sm:p-8">
+          <div className="border-b border-[var(--tm-e2e8f0)] pb-5">
+            <p className="text-xs font-semibold tracking-wider text-[var(--tm-2563eb)] uppercase">
               Workspace Setup
             </p>
-            <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#0F172A]">
+            <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-[var(--tm-0f172a)]">
               Which company are you working with?
             </h1>
-            <p className="mt-1.5 text-sm text-[#64748B]">
+            <p className="mt-1.5 text-sm text-[var(--tm-64748b)]">
               Enter your company details to get started. You can add more
               companies later.
             </p>
@@ -138,7 +138,7 @@ export default function SetupCompanyPage() {
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#DBEAFE] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--tm-2563eb)] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--tm-1d4ed8)] focus:outline-none focus:ring-2 focus:ring-[var(--tm-dbeafe)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? (
                 <>

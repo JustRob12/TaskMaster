@@ -71,7 +71,7 @@ export function CompanySwitcher({
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
           aria-haspopup="menu"
-          className="flex w-full items-center justify-between gap-2.5 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-2 text-left transition-colors hover:bg-slate-50"
+          className="flex w-full items-center justify-between gap-2.5 rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] px-2.5 py-2 text-left transition-colors hover:bg-slate-50"
         >
           <div className="flex min-w-0 items-center gap-2.5">
             <span
@@ -80,12 +80,12 @@ export function CompanySwitcher({
             >
               {initial}
             </span>
-            <span className="truncate text-sm font-semibold text-[#0F172A]">
+            <span className="truncate text-sm font-semibold text-[var(--tm-0f172a)]">
               {activeCompany.name}
             </span>
           </div>
           <ChevronDown
-            className={`h-4 w-4 shrink-0 text-[#64748B] transition-transform ${
+            className={`h-4 w-4 shrink-0 text-[var(--tm-64748b)] transition-transform ${
               open ? "rotate-180" : ""
             }`}
           />
@@ -95,7 +95,7 @@ export function CompanySwitcher({
       {open && (
         <div
           role="menu"
-          className={`absolute left-0 z-40 mt-2 rounded-xl border border-[#E2E8F0] bg-white py-1.5 shadow-lg ${
+          className={`absolute left-0 z-40 mt-2 rounded-xl border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] py-1.5 shadow-lg ${
             compact ? "w-60" : "w-full min-w-[220px]"
           }`}
         >
@@ -116,8 +116,8 @@ export function CompanySwitcher({
                   }}
                   className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-sm transition-colors ${
                     isActive
-                      ? "bg-[#EFF6FF] font-medium text-[#2563EB]"
-                      : "text-[#0F172A] hover:bg-[#F8FAFC]"
+                      ? "bg-[var(--tm-eff6ff)] font-medium text-[var(--tm-2563eb)]"
+                      : "text-[var(--tm-0f172a)] hover:bg-[var(--tm-f8fafc)]"
                   }`}
                 >
                   <span className="flex min-w-0 items-center gap-2.5">
@@ -130,14 +130,14 @@ export function CompanySwitcher({
                     <span className="truncate">{company.name}</span>
                   </span>
                   {isActive && (
-                    <Check className="h-4 w-4 shrink-0 text-[#2563EB]" />
+                    <Check className="h-4 w-4 shrink-0 text-[var(--tm-2563eb)]" />
                   )}
                 </button>
               );
             })}
           </div>
 
-          <div className="my-1.5 border-t border-[#E2E8F0]" />
+          <div className="my-1.5 border-t border-[var(--tm-e2e8f0)]" />
 
           <div className="px-1">
             <button
@@ -147,7 +147,7 @@ export function CompanySwitcher({
                 setOpen(false);
                 onOpenAddModal();
               }}
-              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm font-medium text-[#2563EB] transition-colors hover:bg-[#EFF6FF]"
+              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm font-medium text-[var(--tm-2563eb)] transition-colors hover:bg-[var(--tm-eff6ff)]"
             >
               <Plus className="h-4 w-4 shrink-0" />
               <span>Add new company</span>

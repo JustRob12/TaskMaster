@@ -640,7 +640,7 @@ export function TasksClient({
   if (!activeCompany) return null;
 
   const selectClass =
-    "h-8 rounded-lg border border-[#E2E8F0] bg-white px-2.5 text-xs font-medium text-[#0F172A] focus:border-[#2563EB] focus:outline-none";
+    "h-8 rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] px-2.5 text-xs font-medium text-[var(--tm-0f172a)] focus:border-[var(--tm-2563eb)] focus:outline-none";
 
   const listView = (
     <TaskListView
@@ -671,10 +671,10 @@ export function TasksClient({
           {/* Header */}
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="text-2xl font-semibold tracking-tight text-[#0F172A]">My Tasks</h2>
-              <p className="mt-1 text-sm text-[#64748B]">
+              <h2 className="text-2xl font-semibold tracking-tight text-[var(--tm-0f172a)]">My Tasks</h2>
+              <p className="mt-1 text-sm text-[var(--tm-64748b)]">
                 Deliverables for{" "}
-                <span className="font-medium text-[#0F172A]">{activeCompany.name}</span>
+                <span className="font-medium text-[var(--tm-0f172a)]">{activeCompany.name}</span>
               </p>
               {!loading && (
                 <div className="mt-3 flex flex-wrap gap-2 text-xs">
@@ -694,7 +694,7 @@ export function TasksClient({
             <button
               type="button"
               onClick={() => openNewTask()}
-              className="inline-flex h-9 items-center gap-1.5 self-start rounded-lg bg-[#2563EB] px-3.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#1D4ED8] sm:self-auto"
+              className="inline-flex h-9 items-center gap-1.5 self-start rounded-lg bg-[var(--tm-2563eb)] px-3.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[var(--tm-1d4ed8)] sm:self-auto"
             >
               <Plus className="h-4 w-4" />
               New task
@@ -714,7 +714,7 @@ export function TasksClient({
           )}
 
           {/* Toolbar */}
-          <div className="flex flex-col gap-3 border-b border-[#E2E8F0] pb-3 xl:flex-row xl:items-center xl:justify-between">
+          <div className="flex flex-col gap-3 border-b border-[var(--tm-e2e8f0)] pb-3 xl:flex-row xl:items-center xl:justify-between">
             <div role="tablist" aria-label="View" className="flex items-center gap-1">
               {VIEWS.map((v) => {
                 const active = view === v.id;
@@ -727,8 +727,8 @@ export function TasksClient({
                     onClick={() => changeView(v.id)}
                     className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
                       active
-                        ? "bg-[#EFF6FF] text-[#2563EB]"
-                        : "text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+                        ? "bg-[var(--tm-eff6ff)] text-[var(--tm-2563eb)]"
+                        : "text-[var(--tm-64748b)] hover:bg-[var(--tm-f8fafc)] hover:text-[var(--tm-0f172a)]"
                     }`}
                   >
                     <v.icon className="h-4 w-4" />
@@ -736,7 +736,7 @@ export function TasksClient({
                   </button>
                 );
               })}
-              <span className="ml-2 rounded-full bg-[#F1F5F9] px-2 py-0.5 text-xs font-medium text-[#64748B]">
+              <span className="ml-2 rounded-full bg-[var(--tm-f1f5f9)] px-2 py-0.5 text-xs font-medium text-[var(--tm-64748b)]">
                 {filteredTasks.length}
                 {filteredTasks.length !== tasks.length ? ` of ${tasks.length}` : ""}
               </span>
@@ -744,13 +744,13 @@ export function TasksClient({
 
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative flex-1 sm:flex-none">
-                <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#64748B]" />
+                <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[var(--tm-64748b)]" />
                 <input
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search tasks..."
-                  className="h-8 w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] pr-2.5 pl-8 text-xs text-[#0F172A] placeholder:text-[#64748B] focus:border-[#2563EB] focus:bg-white focus:outline-none sm:w-44"
+                  className="h-8 w-full rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-f8fafc)] pr-2.5 pl-8 text-xs text-[var(--tm-0f172a)] placeholder:text-[var(--tm-64748b)] focus:border-[var(--tm-2563eb)] focus:bg-[var(--tm-surface)] focus:outline-none sm:w-44"
                 />
               </div>
 
@@ -794,8 +794,8 @@ export function TasksClient({
                 aria-pressed={!showCompleted}
                 className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
                   showCompleted
-                    ? "border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-[#F8FAFC]"
-                    : "border-[#BFDBFE] bg-[#EFF6FF] text-[#2563EB]"
+                    ? "border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] text-[var(--tm-0f172a)] hover:bg-[var(--tm-f8fafc)]"
+                    : "border-[var(--tm-bfdbfe)] bg-[var(--tm-eff6ff)] text-[var(--tm-2563eb)]"
                 }`}
               >
                 {showCompleted ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
@@ -806,7 +806,7 @@ export function TasksClient({
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-xs font-medium text-[#64748B] hover:text-[#0F172A]"
+                  className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-xs font-medium text-[var(--tm-64748b)] hover:text-[var(--tm-0f172a)]"
                 >
                   <X className="h-3.5 w-3.5" /> Clear
                 </button>
@@ -856,7 +856,7 @@ export function TasksClient({
                 />
               </div>
               <div className="lg:hidden">
-                <p className="mb-3 text-xs text-[#64748B]">
+                <p className="mb-3 text-xs text-[var(--tm-64748b)]">
                   Table view needs a wider screen — showing List view.
                 </p>
                 {listView}
@@ -926,7 +926,7 @@ function SummaryChip({
   icon?: typeof List;
 }) {
   const tones = {
-    slate: "border-[#E2E8F0] bg-white text-[#334155]",
+    slate: "border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] text-[var(--tm-334155)]",
     red: "border-red-200 bg-red-50 text-red-700",
     amber: "border-amber-200 bg-amber-50 text-amber-800",
     emerald: "border-emerald-200 bg-emerald-50 text-emerald-700",

@@ -47,6 +47,20 @@ function timestampLabel(ts: string | null) {
   });
 }
 
+function toLocalDateTimeInput(ts: string | null): string {
+  if (!ts) return "";
+  const d = new Date(ts);
+  if (Number.isNaN(d.getTime())) return "";
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function fromLocalDateTimeInput(value: string): string | null {
+  if (!value) return null;
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? null : d.toISOString();
+}
+
 /** Right-side detail panel (ClickUp-style) for viewing and editing every field of a task. */
 export function TaskDrawer({
   task,
@@ -111,16 +125,16 @@ export function TaskDrawer({
         className="absolute inset-0 bg-slate-900/20 backdrop-blur-[1px]"
       />
 
-      <aside className="relative flex h-full w-full max-w-xl flex-col bg-white shadow-2xl">
+      <aside className="relative flex h-full w-full max-w-xl flex-col bg-[var(--tm-surface)] shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between gap-3 border-b border-[#E2E8F0] px-5 py-3">
+        <div className="flex items-center justify-between gap-3 border-b border-[var(--tm-e2e8f0)] px-5 py-3">
           <button
             type="button"
             onClick={() => onToggleComplete(task)}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
               isDone
                 ? "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
-                : "border-[#E2E8F0] text-[#334155] hover:border-emerald-300 hover:text-emerald-700"
+                : "border-[var(--tm-e2e8f0)] text-[var(--tm-334155)] hover:border-emerald-300 hover:text-emerald-700"
             }`}
           >
             {isDone ? <CheckCircle2 className="h-4 w-4" /> : <Circle className="h-4 w-4" />}
@@ -130,7 +144,7 @@ export function TaskDrawer({
           <div className="flex items-center gap-1">
             {confirmDelete ? (
               <>
-                <span className="mr-1 text-xs text-[#475569]">Delete this task?</span>
+                <span className="mr-1 text-xs text-[var(--tm-475569)]">Delete this task?</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -144,7 +158,7 @@ export function TaskDrawer({
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(false)}
-                  className="rounded-md border border-[#E2E8F0] px-2.5 py-1 text-xs text-[#475569]"
+                  className="rounded-md border border-[var(--tm-e2e8f0)] px-2.5 py-1 text-xs text-[var(--tm-475569)]"
                 >
                   Cancel
                 </button>
@@ -155,7 +169,7 @@ export function TaskDrawer({
                 onClick={() => setConfirmDelete(true)}
                 aria-label="Delete task"
                 title="Delete task"
-                className="rounded-md p-1.5 text-[#64748B] hover:bg-red-50 hover:text-red-600"
+                className="rounded-md p-1.5 text-[var(--tm-64748b)] hover:bg-red-50 hover:text-red-600"
               >
                 <Trash2 className="h-4 w-4" />
               </button>
@@ -164,7 +178,7 @@ export function TaskDrawer({
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="rounded-md p-1.5 text-[#64748B] hover:bg-slate-100 hover:text-[#0F172A]"
+              className="rounded-md p-1.5 text-[var(--tm-64748b)] hover:bg-slate-100 hover:text-[var(--tm-0f172a)]"
             >
               <X className="h-5 w-5" />
             </button>
@@ -184,7 +198,7 @@ export function TaskDrawer({
               }
             }}
             aria-label="Deliverable name"
-            className="w-full resize-none rounded-lg border border-transparent px-1 py-1 text-xl leading-snug font-semibold text-[#0F172A] hover:border-[#E2E8F0] focus:border-[#2563EB] focus:outline-none"
+            className="w-full resize-none rounded-lg border border-transparent px-1 py-1 text-xl leading-snug font-semibold text-[var(--tm-0f172a)] hover:border-[var(--tm-e2e8f0)] focus:border-[var(--tm-2563eb)] focus:outline-none"
           />
 
           {due === "overdue" && (
@@ -261,7 +275,7 @@ export function TaskDrawer({
                 value={task.start_date ?? ""}
                 max={task.end_date ?? undefined}
                 onChange={(e) => void onUpdateTask(task.id, { start_date: e.target.value || null })}
-                className="rounded-md border border-transparent px-1.5 py-1 text-sm text-[#0F172A] hover:border-[#E2E8F0] focus:border-[#2563EB] focus:outline-none"
+                className="rounded-md border border-transparent px-1.5 py-1 text-sm text-[var(--tm-0f172a)] hover:border-[var(--tm-e2e8f0)] focus:border-[var(--tm-2563eb)] focus:outline-none"
               />
             </dd>
 
@@ -272,15 +286,43 @@ export function TaskDrawer({
                 value={task.end_date ?? ""}
                 min={task.start_date ?? undefined}
                 onChange={(e) => void onUpdateTask(task.id, { end_date: e.target.value || null })}
-                className={`rounded-md border border-transparent px-1.5 py-1 text-sm hover:border-[#E2E8F0] focus:border-[#2563EB] focus:outline-none ${
-                  due === "overdue" ? "font-semibold text-red-600" : "text-[#0F172A]"
+                className={`rounded-md border border-transparent px-1.5 py-1 text-sm hover:border-[var(--tm-e2e8f0)] focus:border-[var(--tm-2563eb)] focus:outline-none ${
+                  due === "overdue" ? "font-semibold text-red-600" : "text-[var(--tm-0f172a)]"
                 }`}
               />
             </dd>
+
+            {(isDone || task.completed_at) && (
+              <>
+                <FieldLabel icon={Clock} label="Completed" />
+                <dd className="flex flex-wrap items-center gap-2">
+                  <input
+                    type="datetime-local"
+                    value={toLocalDateTimeInput(task.completed_at)}
+                    onChange={(e) =>
+                      void onUpdateTask(task.id, {
+                        completed_at: fromLocalDateTimeInput(e.target.value),
+                      })
+                    }
+                    aria-label="Completed date and time"
+                    className="rounded-md border border-transparent px-1.5 py-1 text-sm text-[var(--tm-0f172a)] hover:border-[var(--tm-e2e8f0)] focus:border-[var(--tm-2563eb)] focus:outline-none"
+                  />
+                  {task.completed_at && (
+                    <button
+                      type="button"
+                      onClick={() => void onUpdateTask(task.id, { completed_at: null })}
+                      className="rounded px-1.5 py-0.5 text-xs text-[var(--tm-64748b)] hover:bg-red-50 hover:text-red-600"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </dd>
+              </>
+            )}
           </dl>
 
           <div className="mt-6">
-            <label htmlFor="task-description" className="mb-1.5 block text-xs font-semibold text-[#0F172A]">
+            <label htmlFor="task-description" className="mb-1.5 block text-xs font-semibold text-[var(--tm-0f172a)]">
               Notes / brief details
             </label>
             <textarea
@@ -291,24 +333,24 @@ export function TaskDrawer({
               rows={8}
               maxLength={5000}
               placeholder="Add links, revision notes, client feedback…"
-              className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-f8fafc)] px-3 py-2.5 text-sm text-[var(--tm-0f172a)] placeholder:text-[var(--tm-94a3b8)] focus:border-[var(--tm-2563eb)] focus:bg-[var(--tm-surface)] focus:outline-none"
             />
-            <p className="mt-1 text-right text-[11px] text-[#94A3B8]">Saves when you click away</p>
+            <p className="mt-1 text-right text-[11px] text-[var(--tm-94a3b8)]">Saves when you click away</p>
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-3 border-t border-[#E2E8F0] bg-[#F8FAFC] px-5 py-3 text-[11px] text-[#64748B]">
+        <div className="grid grid-cols-3 gap-3 border-t border-[var(--tm-e2e8f0)] bg-[var(--tm-f8fafc)] px-5 py-3 text-[11px] text-[var(--tm-64748b)]">
           <div>
-            <p className="font-medium text-[#94A3B8] uppercase">Created</p>
-            <p className="mt-0.5 text-[#334155]">{timestampLabel(task.created_at)}</p>
+            <p className="font-medium text-[var(--tm-94a3b8)] uppercase">Created</p>
+            <p className="mt-0.5 text-[var(--tm-334155)]">{timestampLabel(task.created_at)}</p>
           </div>
           <div>
-            <p className="font-medium text-[#94A3B8] uppercase">Updated</p>
-            <p className="mt-0.5 text-[#334155]">{timestampLabel(task.updated_at)}</p>
+            <p className="font-medium text-[var(--tm-94a3b8)] uppercase">Updated</p>
+            <p className="mt-0.5 text-[var(--tm-334155)]">{timestampLabel(task.updated_at)}</p>
           </div>
           <div>
-            <p className="font-medium text-[#94A3B8] uppercase">Completed</p>
-            <p className="mt-0.5 text-[#334155]">{timestampLabel(task.completed_at)}</p>
+            <p className="font-medium text-[var(--tm-94a3b8)] uppercase">Completed</p>
+            <p className="mt-0.5 text-[var(--tm-334155)]">{timestampLabel(task.completed_at)}</p>
           </div>
         </div>
       </aside>
@@ -318,7 +360,7 @@ export function TaskDrawer({
 
 function FieldLabel({ icon: Icon, label }: { icon: typeof Tag; label: string }) {
   return (
-    <dt className="flex items-center gap-2 text-xs font-medium text-[#64748B]">
+    <dt className="flex items-center gap-2 text-xs font-medium text-[var(--tm-64748b)]">
       <Icon className="h-3.5 w-3.5" />
       {label}
     </dt>

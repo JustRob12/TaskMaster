@@ -79,15 +79,15 @@ export function TasksTable({
   ];
 
   return (
-    <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-xs">
+    <div className="rounded-xl border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] shadow-xs">
       <table className="w-full table-fixed border-collapse text-left">
         <thead>
-          <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-medium text-[#64748B]">
+          <tr className="border-b border-[var(--tm-e2e8f0)] bg-[var(--tm-f8fafc)] text-xs font-medium text-[var(--tm-64748b)]">
             {headers.map((h, i) => (
               <th
                 key={h.label}
                 className={`${h.w} px-3 py-2.5 ${
-                  i < headers.length - 1 ? "border-r border-[#E2E8F0]" : ""
+                  i < headers.length - 1 ? "border-r border-[var(--tm-e2e8f0)]" : ""
                 }`}
               >
                 <div className="flex items-center gap-1.5">
@@ -99,7 +99,7 @@ export function TasksTable({
           </tr>
         </thead>
 
-        <tbody className="divide-y divide-[#E2E8F0] text-sm">
+        <tbody className="divide-y divide-[var(--tm-e2e8f0)] text-sm">
           {loading && <TasksTableRowsSkeleton rows={5} />}
 
           {!loading &&
@@ -120,9 +120,9 @@ export function TasksTable({
 
           {!loading && tasks.length === 0 && (
             <tr>
-              <td colSpan={7} className="px-4 py-10 text-center text-sm text-[#64748B]">
+              <td colSpan={7} className="px-4 py-10 text-center text-sm text-[var(--tm-64748b)]">
                 No deliverables match. Click{" "}
-                <button type="button" onClick={onNewTask} className="font-medium text-[#2563EB] hover:underline">
+                <button type="button" onClick={onNewTask} className="font-medium text-[var(--tm-2563eb)] hover:underline">
                   + New deliverable
                 </button>{" "}
                 to add one.
@@ -135,7 +135,7 @@ export function TasksTable({
               <button
                 type="button"
                 onClick={onNewTask}
-                className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-xs font-medium text-[#64748B] transition-colors hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+                className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-xs font-medium text-[var(--tm-64748b)] transition-colors hover:bg-[var(--tm-f8fafc)] hover:text-[var(--tm-0f172a)]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>New deliverable</span>
@@ -192,8 +192,8 @@ function TaskRow({
   }
 
   return (
-    <tr className="group transition-colors hover:bg-[#F8FAFC]">
-      <td className="border-r border-[#E2E8F0] px-2 py-1.5">
+    <tr className="group transition-colors hover:bg-[var(--tm-f8fafc)]">
+      <td className="border-r border-[var(--tm-e2e8f0)] px-2 py-1.5">
         <div className="flex items-center justify-between gap-1">
           <input
             type="text"
@@ -203,8 +203,8 @@ function TaskRow({
             onKeyDown={(e) => {
               if (e.key === "Enter") e.currentTarget.blur();
             }}
-            className={`min-w-0 flex-1 rounded-md bg-transparent px-2 py-1 font-medium focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#2563EB] ${
-              isDone ? "text-[#64748B] line-through decoration-slate-300" : "text-[#0F172A]"
+            className={`min-w-0 flex-1 rounded-md bg-transparent px-2 py-1 font-medium focus:bg-[var(--tm-surface)] focus:outline-none focus:ring-1 focus:ring-[var(--tm-2563eb)] ${
+              isDone ? "text-[var(--tm-64748b)] line-through decoration-slate-300" : "text-[var(--tm-0f172a)]"
             }`}
           />
           <button
@@ -212,7 +212,7 @@ function TaskRow({
             onClick={() => onOpenTask(task.id)}
             aria-label={`Open ${task.deliverable_name}`}
             title="Open details"
-            className="shrink-0 rounded-md p-1 text-[#64748B] opacity-0 transition-opacity hover:bg-[#EFF6FF] hover:text-[#2563EB] group-hover:opacity-100 focus:opacity-100"
+            className="shrink-0 rounded-md p-1 text-[var(--tm-64748b)] opacity-0 transition-opacity hover:bg-[var(--tm-eff6ff)] hover:text-[var(--tm-2563eb)] group-hover:opacity-100 focus:opacity-100"
           >
             <Maximize2 className="h-3.5 w-3.5" />
           </button>
@@ -221,14 +221,14 @@ function TaskRow({
             onClick={() => void onDeleteTask(task.id)}
             aria-label={`Delete ${task.deliverable_name}`}
             title="Delete"
-            className="shrink-0 rounded-md p-1 text-[#64748B] opacity-0 transition-opacity hover:bg-red-50 hover:text-red-600 group-hover:opacity-100 focus:opacity-100"
+            className="shrink-0 rounded-md p-1 text-[var(--tm-64748b)] opacity-0 transition-opacity hover:bg-red-50 hover:text-red-600 group-hover:opacity-100 focus:opacity-100"
           >
             <Trash2 className="h-3.5 w-3.5" />
           </button>
         </div>
       </td>
 
-      <td className="border-r border-[#E2E8F0] px-2 py-1.5">
+      <td className="border-r border-[var(--tm-e2e8f0)] px-2 py-1.5">
         <PropertySelect
           propertyLabel="Brief Source"
           options={briefSources}
@@ -244,7 +244,7 @@ function TaskRow({
         />
       </td>
 
-      <td className="border-r border-[#E2E8F0] px-2 py-1.5">
+      <td className="border-r border-[var(--tm-e2e8f0)] px-2 py-1.5">
         <PropertySelect
           propertyLabel="Type"
           options={taskTypes}
@@ -260,7 +260,7 @@ function TaskRow({
         />
       </td>
 
-      <td className="border-r border-[#E2E8F0] px-2 py-1.5">
+      <td className="border-r border-[var(--tm-e2e8f0)] px-2 py-1.5">
         <PropertySelect
           propertyLabel="Status"
           options={taskStatuses}
@@ -277,21 +277,21 @@ function TaskRow({
         />
       </td>
 
-      <td className="border-r border-[#E2E8F0] px-2 py-1.5">
+      <td className="border-r border-[var(--tm-e2e8f0)] px-2 py-1.5">
         <PrioritySelect
           value={task.priority}
           onChange={(priority) => void onUpdateTask(task.id, { priority })}
         />
       </td>
 
-      <td className="border-r border-[#E2E8F0] px-2 py-1.5">
+      <td className="border-r border-[var(--tm-e2e8f0)] px-2 py-1.5">
         <input
           type="date"
           value={task.start_date ?? ""}
           max={task.end_date ?? undefined}
           onChange={(e) => void onUpdateTask(task.id, { start_date: e.target.value || null })}
           aria-label="Start Date"
-          className="w-full rounded-md bg-transparent px-1.5 py-1 text-xs text-[#0F172A] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
+          className="w-full rounded-md bg-transparent px-1.5 py-1 text-xs text-[var(--tm-0f172a)] focus:bg-[var(--tm-surface)] focus:outline-none focus:ring-1 focus:ring-[var(--tm-2563eb)]"
         />
       </td>
 
@@ -303,8 +303,8 @@ function TaskRow({
           onChange={(e) => void onUpdateTask(task.id, { end_date: e.target.value || null })}
           aria-label="End Date"
           title={overdue ? "Past end date" : undefined}
-          className={`w-full rounded-md bg-transparent px-1.5 py-1 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#2563EB] ${
-            overdue ? "font-semibold text-red-600" : "text-[#0F172A]"
+          className={`w-full rounded-md bg-transparent px-1.5 py-1 text-xs focus:bg-[var(--tm-surface)] focus:outline-none focus:ring-1 focus:ring-[var(--tm-2563eb)] ${
+            overdue ? "font-semibold text-red-600" : "text-[var(--tm-0f172a)]"
           }`}
         />
       </td>

@@ -654,7 +654,7 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
 
   const dash = loading ? "—" : null;
   const controlClass =
-    "h-9 rounded-lg border border-[#E2E8F0] bg-white px-3 text-xs font-medium text-[#0F172A] focus:border-[#2563EB] focus:outline-none";
+    "h-9 rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] px-3 text-xs font-medium text-[var(--tm-0f172a)] focus:border-[var(--tm-2563eb)] focus:outline-none";
 
   return (
     <>
@@ -669,13 +669,13 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
       >
         <div className="report-root mx-auto max-w-6xl space-y-6 print:max-w-none print:space-y-5">
           {/* Print-only letterhead */}
-          <div className="hidden border-b-2 border-[#0F172A] pb-3 print:block">
+          <div className="hidden border-b-2 border-[var(--tm-0f172a)] pb-3 print:block">
             <div className="flex items-end justify-between">
               <div>
-                <p className="text-[10px] font-semibold tracking-[0.2em] text-[#64748B] uppercase">TaskMaster · Briefs Report</p>
-                <h1 className="mt-1 text-2xl font-semibold text-[#0F172A]">{activeCompany.name}</h1>
+                <p className="text-[10px] font-semibold tracking-[0.2em] text-[var(--tm-64748b)] uppercase">TaskMaster · Briefs Report</p>
+                <h1 className="mt-1 text-2xl font-semibold text-[var(--tm-0f172a)]">{activeCompany.name}</h1>
               </div>
-              <div className="text-right text-[11px] text-[#475569]">
+              <div className="text-right text-[11px] text-[var(--tm-475569)]">
                 <p>
                   <span className="font-semibold">Period:</span> {periodLabel}
                 </p>
@@ -694,17 +694,17 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
           {/* Header */}
           <div className="flex flex-col gap-4 print:hidden lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <h2 className="text-2xl font-semibold tracking-tight text-[#0F172A]">
+              <h2 className="text-2xl font-semibold tracking-tight text-[var(--tm-0f172a)]">
                 {period === "week" || period === "this_week" || period === "last_week" ? "Weekly Briefs Report" : "Briefs Report"}
               </h2>
-              <p className="mt-1 text-sm text-[#64748B]">
-                <span className="font-medium text-[#0F172A]">{activeCompany.name}</span> · {periodLabel}
-                {generatedAt && <span className="text-[#94A3B8]"> · Updated {generatedAt}</span>}
+              <p className="mt-1 text-sm text-[var(--tm-64748b)]">
+                <span className="font-medium text-[var(--tm-0f172a)]">{activeCompany.name}</span> · {periodLabel}
+                {generatedAt && <span className="text-[var(--tm-94a3b8)]"> · Updated {generatedAt}</span>}
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <div role="group" aria-label="Report period" className="inline-flex h-9 items-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-0.5">
+              <div role="group" aria-label="Report period" className="inline-flex h-9 items-center rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-f8fafc)] p-0.5">
                 {QUICK_PERIODS.map((key) => {
                   const active = period === key;
                   return (
@@ -714,7 +714,7 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
                       onClick={() => setPeriod(key)}
                       aria-pressed={active}
                       className={`h-full rounded-md px-3 text-xs font-medium whitespace-nowrap transition-colors ${
-                        active ? "bg-white text-[#2563EB] shadow-xs" : "text-[#64748B] hover:text-[#0F172A]"
+                        active ? "bg-[var(--tm-surface)] text-[var(--tm-2563eb)] shadow-xs" : "text-[var(--tm-64748b)] hover:text-[var(--tm-0f172a)]"
                       }`}
                     >
                       {PERIODS.find((p) => p.key === key)?.label}
@@ -727,7 +727,7 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
                 value={QUICK_PERIODS.includes(period) || period === "week" ? "" : period}
                 onChange={(e) => e.target.value && setPeriod(e.target.value as PeriodKey)}
                 aria-label="More periods"
-                className={`${controlClass} ${QUICK_PERIODS.includes(period) || period === "week" ? "text-[#64748B]" : "border-[#BFDBFE] text-[#2563EB]"}`}
+                className={`${controlClass} ${QUICK_PERIODS.includes(period) || period === "week" ? "text-[var(--tm-64748b)]" : "border-[var(--tm-bfdbfe)] text-[var(--tm-2563eb)]"}`}
               >
                 <option value="">More periods…</option>
                 {PERIODS.filter((p) => !QUICK_PERIODS.includes(p.key) && p.key !== "week").map((p) => (
@@ -739,7 +739,7 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
               {period === "custom" && (
                 <div className="flex items-center gap-1.5">
                   <input type="date" value={customFrom} max={customTo} onChange={(e) => setCustomFrom(e.target.value)} aria-label="From" className={controlClass} />
-                  <span className="text-xs text-[#64748B]">to</span>
+                  <span className="text-xs text-[var(--tm-64748b)]">to</span>
                   <input type="date" value={customTo} min={customFrom} onChange={(e) => setCustomTo(e.target.value)} aria-label="To" className={controlClass} />
                 </div>
               )}
@@ -747,14 +747,14 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
                 type="button"
                 onClick={exportCsv}
                 disabled={loading || tableRows.length === 0}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 text-xs font-medium text-[#0F172A] shadow-xs hover:bg-[#F8FAFC] disabled:opacity-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] px-3 text-xs font-medium text-[var(--tm-0f172a)] shadow-xs hover:bg-[var(--tm-f8fafc)] disabled:opacity-50"
               >
-                <Download className="h-3.5 w-3.5 text-[#64748B]" /> Export CSV
+                <Download className="h-3.5 w-3.5 text-[var(--tm-64748b)]" /> Export CSV
               </button>
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#0F172A] px-3 text-xs font-medium text-white shadow-xs hover:bg-[#1E293B]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--tm-ink)] px-3 text-xs font-medium text-white shadow-xs hover:bg-[var(--tm-1e293b)]"
               >
                 <Printer className="h-3.5 w-3.5" /> Print / PDF
               </button>
@@ -767,7 +767,7 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
             </div>
           )}
 
-          <p className="text-[11px] text-[#94A3B8] print:text-[10px]">
+          <p className="text-[11px] text-[var(--tm-94a3b8)] print:text-[10px]">
             Completed briefs are counted in the period they were completed. Open briefs are counted by their End Date (or created date when no End Date is set).
           </p>
 
@@ -775,12 +775,12 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
           {!loading && (
             <section
               aria-label="Period summary"
-              className="rounded-xl border border-[#DBEAFE] bg-gradient-to-r from-[#EFF6FF] to-white px-5 py-4 print:border-[#CBD5E1] print:bg-none"
+              className="rounded-xl border border-[var(--tm-dbeafe)] bg-gradient-to-r from-[var(--tm-eff6ff)] to-[var(--tm-surface)] px-5 py-4 print:border-[var(--tm-cbd5e1)] print:bg-none"
             >
-              <p className="text-[11px] font-semibold tracking-wide text-[#2563EB] uppercase">
+              <p className="text-[11px] font-semibold tracking-wide text-[var(--tm-2563eb)] uppercase">
                 {PERIODS.find((p) => p.key === period)?.label ?? "Period"} summary · {periodLabel}
               </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#0F172A]">
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--tm-0f172a)]">
                 {kpis.total === 0 ? (
                   <>No briefs in this period.</>
                 ) : (
@@ -830,7 +830,7 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
           <section className="space-y-3">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap items-center gap-3">
-                <h3 className="text-base font-semibold text-[#0F172A]">Brief register</h3>
+                <h3 className="text-base font-semibold text-[var(--tm-0f172a)]">Brief register</h3>
                 <div role="tablist" aria-label="Register view" className="flex items-center gap-1 print:hidden">
                   {(
                     [
@@ -853,8 +853,8 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
                           active
                             ? key === "overdue"
                               ? "border-red-200 bg-red-50 text-red-700"
-                              : "border-[#BFDBFE] bg-[#EFF6FF] text-[#2563EB]"
-                            : "border-[#E2E8F0] bg-white text-[#64748B] hover:text-[#0F172A]"
+                              : "border-[var(--tm-bfdbfe)] bg-[var(--tm-eff6ff)] text-[var(--tm-2563eb)]"
+                            : "border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] text-[var(--tm-64748b)] hover:text-[var(--tm-0f172a)]"
                         }`}
                       >
                         {label}
@@ -863,27 +863,27 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
                     );
                   })}
                 </div>
-                <span className="hidden text-xs text-[#64748B] print:inline">({tableRows.length})</span>
+                <span className="hidden text-xs text-[var(--tm-64748b)] print:inline">({tableRows.length})</span>
               </div>
               <div className="flex flex-wrap items-center gap-2 print:hidden">
                 <div className="relative flex-1 sm:flex-none">
-                  <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#64748B]" />
+                  <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[var(--tm-64748b)]" />
                   <input
                     type="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search briefs..."
-                    className="h-8 w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] pr-2.5 pl-8 text-xs focus:border-[#2563EB] focus:bg-white focus:outline-none sm:w-44"
+                    className="h-8 w-full rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-f8fafc)] pr-2.5 pl-8 text-xs focus:border-[var(--tm-2563eb)] focus:bg-[var(--tm-surface)] focus:outline-none sm:w-44"
                   />
                 </div>
-                <select value={sourceFilter} onChange={(e) => setSourceFilter(e.target.value)} aria-label="Filter by brief source" className="h-8 rounded-lg border border-[#E2E8F0] bg-white px-2.5 text-xs font-medium">
+                <select value={sourceFilter} onChange={(e) => setSourceFilter(e.target.value)} aria-label="Filter by brief source" className="h-8 rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] px-2.5 text-xs font-medium">
                   <option value="all">All sources</option>
                   {briefSources.map((s) => (
                     <option key={s.id} value={s.id}>{s.name}</option>
                   ))}
                   <option value="none">No source</option>
                 </select>
-                <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} aria-label="Filter by status" className="h-8 rounded-lg border border-[#E2E8F0] bg-white px-2.5 text-xs font-medium">
+                <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} aria-label="Filter by status" className="h-8 rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] px-2.5 text-xs font-medium">
                   <option value="all">All statuses</option>
                   {orderedStatuses.map((s) => (
                     <option key={s.id} value={s.id}>{s.name}</option>
@@ -893,10 +893,10 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
               </div>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-xs print:overflow-visible print:shadow-none">
+            <div className="overflow-x-auto rounded-xl border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] shadow-xs print:overflow-visible print:shadow-none">
               <table className="w-full min-w-[860px] border-collapse text-left text-sm print:min-w-0 print:text-[10px]">
                 <thead>
-                  <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-semibold tracking-wide text-[#64748B] uppercase">
+                  <tr className="border-b border-[var(--tm-e2e8f0)] bg-[var(--tm-f8fafc)] text-[11px] font-semibold tracking-wide text-[var(--tm-64748b)] uppercase">
                     {(
                       [
                         ["name", "Deliverable"],
@@ -910,7 +910,7 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
                       ] as [SortKey, string][]
                     ).map(([key, label]) => (
                       <th key={key} className="px-3 py-2.5" aria-sort={sortKey === key ? (sortDir === "asc" ? "ascending" : "descending") : "none"}>
-                        <button type="button" onClick={() => toggleSort(key)} className="inline-flex items-center gap-1 uppercase hover:text-[#0F172A]">
+                        <button type="button" onClick={() => toggleSort(key)} className="inline-flex items-center gap-1 uppercase hover:text-[var(--tm-0f172a)]">
                           {label}
                           {sortKey === key &&
                             (sortDir === "asc" ? <ArrowUp className="h-3 w-3" /> : <ArrowDown className="h-3 w-3" />)}
@@ -919,7 +919,7 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F1F5F9]">
+                <tbody className="divide-y divide-[var(--tm-f1f5f9)]">
                   {loading ? (
                     Array.from({ length: 5 }).map((_, i) => (
                       <tr key={i}>
@@ -932,7 +932,7 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
                     ))
                   ) : tableRows.length === 0 ? (
                     <tr>
-                      <td colSpan={8} className="px-4 py-10 text-center text-sm text-[#64748B]">
+                      <td colSpan={8} className="px-4 py-10 text-center text-sm text-[var(--tm-64748b)]">
                         No briefs in this period{searchQuery || statusFilter !== "all" || sourceFilter !== "all" ? " match the filters" : ""}.
                       </td>
                     </tr>
@@ -944,8 +944,8 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
                         ? Boolean(t.end_date && completedDay && completedDay > t.end_date)
                         : Boolean(t.end_date && t.end_date < todayISO());
                       return (
-                        <tr key={t.id} className="break-inside-avoid hover:bg-[#F8FAFC]/70">
-                          <td className="max-w-[16rem] px-3 py-2.5 font-medium text-[#0F172A]">
+                        <tr key={t.id} className="break-inside-avoid hover:bg-[var(--tm-f8fafc)]/70">
+                          <td className="max-w-[16rem] px-3 py-2.5 font-medium text-[var(--tm-0f172a)]">
                             <span className="line-clamp-2">{t.deliverable_name}</span>
                           </td>
                           <td className="px-3 py-2.5">
@@ -960,8 +960,8 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
                           <td className="px-3 py-2.5">
                             <PriorityFlag priority={t.priority} />
                           </td>
-                          <td className="px-3 py-2.5 text-xs whitespace-nowrap text-[#475569]">{formatShortDate(t.start_date)}</td>
-                          <td className={`px-3 py-2.5 text-xs whitespace-nowrap ${late && !done ? "font-semibold text-red-600" : "text-[#475569]"}`}>
+                          <td className="px-3 py-2.5 text-xs whitespace-nowrap text-[var(--tm-475569)]">{formatShortDate(t.start_date)}</td>
+                          <td className={`px-3 py-2.5 text-xs whitespace-nowrap ${late && !done ? "font-semibold text-red-600" : "text-[var(--tm-475569)]"}`}>
                             {formatShortDate(t.end_date)}
                           </td>
                           <td className="px-3 py-2.5 text-xs whitespace-nowrap">
@@ -971,7 +971,7 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
                                 {t.end_date && <span className="ml-1 text-[10px] font-semibold">{late ? "LATE" : "ON TIME"}</span>}
                               </span>
                             ) : (
-                              <span className="text-[#CBD5E1]">—</span>
+                              <span className="text-[var(--tm-cbd5e1)]">—</span>
                             )}
                           </td>
                         </tr>
@@ -985,7 +985,7 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
 
           {/* Analytics */}
           <div className="space-y-4 print:break-before-page">
-          <h3 className="pt-2 text-base font-semibold text-[#0F172A]">Analysis</h3>
+          <h3 className="pt-2 text-base font-semibold text-[var(--tm-0f172a)]">Analysis</h3>
           {/* Trend + Status */}
           <section className="grid grid-cols-1 gap-4 lg:grid-cols-5 print:grid-cols-5">
             <Panel title="Created vs. completed" icon={TrendingUp} className="lg:col-span-3 print:col-span-3">
@@ -1021,14 +1021,14 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
               <AttentionList
                 items={attention.upcoming}
                 empty="Nothing due this week."
-                render={(t) => <span className="text-[#475569]">{formatShortDate(t.end_date)}</span>}
+                render={(t) => <span className="text-[var(--tm-475569)]">{formatShortDate(t.end_date)}</span>}
               />
             </Panel>
             <Panel title="Open briefs by priority" icon={Target}>
               {loading ? (
                 <SkeletonLines />
               ) : priorityRows.total === 0 ? (
-                <p className="text-xs text-[#64748B]">No open briefs in this period.</p>
+                <p className="text-xs text-[var(--tm-64748b)]">No open briefs in this period.</p>
               ) : (
                 <ul className="space-y-2.5">
                   {priorityRows.rows.map((r) => {
@@ -1037,16 +1037,16 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
                       <li key={r.key} className="text-xs">
                         <div className="mb-1 flex items-center justify-between">
                           {r.key === "none" ? (
-                            <span className="text-[#64748B]">{r.label}</span>
+                            <span className="text-[var(--tm-64748b)]">{r.label}</span>
                           ) : (
                             <PriorityFlag priority={r.key as TaskItem["priority"]} />
                           )}
-                          <span className="tabular-nums text-[#475569]">
-                            {r.count} <span className="text-[#94A3B8]">({pct}%)</span>
+                          <span className="tabular-nums text-[var(--tm-475569)]">
+                            {r.count} <span className="text-[var(--tm-94a3b8)]">({pct}%)</span>
                           </span>
                         </div>
-                        <div className="h-1.5 overflow-hidden rounded-full bg-[#F1F5F9]">
-                          <div className="h-full rounded-full bg-[#2563EB]" style={{ width: `${pct}%` }} />
+                        <div className="h-1.5 overflow-hidden rounded-full bg-[var(--tm-f1f5f9)]">
+                          <div className="h-full rounded-full bg-[var(--tm-2563eb)]" style={{ width: `${pct}%` }} />
                         </div>
                       </li>
                     );
@@ -1058,7 +1058,7 @@ export function ReportsClient({ initialCompanies, userName, userEmail }: Reports
           </div>
 
 
-          <p className="hidden pt-2 text-center text-[9px] text-[#94A3B8] print:block">
+          <p className="hidden pt-2 text-center text-[9px] text-[var(--tm-94a3b8)] print:block">
             {activeCompany.name} · Briefs Report · {periodLabel} · Generated {generatedAt}
           </p>
         </div>
@@ -1089,26 +1089,26 @@ function Kpi({
   progress?: number;
 }) {
   return (
-    <div className="flex flex-col rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-xs print:p-3 print:shadow-none">
+    <div className="flex flex-col rounded-xl border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] p-4 shadow-xs print:p-3 print:shadow-none">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-[11px] font-semibold tracking-wide text-[#64748B] uppercase">{label}</p>
+        <p className="text-[11px] font-semibold tracking-wide text-[var(--tm-64748b)] uppercase">{label}</p>
         <Icon
-          className={`h-4 w-4 ${tone === "bad" ? "text-red-500" : tone === "good" ? "text-emerald-600" : "text-[#94A3B8]"}`}
+          className={`h-4 w-4 ${tone === "bad" ? "text-red-500" : tone === "good" ? "text-emerald-600" : "text-[var(--tm-94a3b8)]"}`}
         />
       </div>
       <p
         className={`mt-2 text-2xl font-semibold tracking-tight tabular-nums ${
-          tone === "bad" ? "text-red-600" : "text-[#0F172A]"
+          tone === "bad" ? "text-red-600" : "text-[var(--tm-0f172a)]"
         }`}
       >
         {value}
       </p>
       {progress !== undefined ? (
-        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#F1F5F9]">
-          <div className="h-full rounded-full bg-[#059669]" style={{ width: `${progress}%` }} />
+        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--tm-f1f5f9)]">
+          <div className="h-full rounded-full bg-[var(--tm-059669)]" style={{ width: `${progress}%` }} />
         </div>
       ) : (
-        sub && <p className="mt-1 text-[11px] text-[#94A3B8]">{sub}</p>
+        sub && <p className="mt-1 text-[11px] text-[var(--tm-94a3b8)]">{sub}</p>
       )}
     </div>
   );
@@ -1128,13 +1128,13 @@ function Panel({
   children: React.ReactNode;
 }) {
   return (
-    <div className={`break-inside-avoid rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs print:p-4 print:shadow-none ${className}`}>
+    <div className={`break-inside-avoid rounded-xl border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] p-5 shadow-xs print:p-4 print:shadow-none ${className}`}>
       <div className="mb-4 flex items-center justify-between gap-2">
-        <h3 className="flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
-          <Icon className="h-4 w-4 text-[#2563EB]" />
+        <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--tm-0f172a)]">
+          <Icon className="h-4 w-4 text-[var(--tm-2563eb)]" />
           {title}
         </h3>
-        {note && <span className="text-[11px] text-[#94A3B8]">{note}</span>}
+        {note && <span className="text-[11px] text-[var(--tm-94a3b8)]">{note}</span>}
       </div>
       {children}
     </div>
@@ -1155,7 +1155,7 @@ function TrendChart({ buckets, loading }: { buckets: Bucket[]; loading: boolean 
   const [hover, setHover] = useState<number | null>(null);
   if (loading) return <div className="h-56 animate-pulse rounded-lg bg-slate-50" />;
   if (buckets.length === 0 || buckets.every((b) => b.created === 0 && b.completed === 0)) {
-    return <p className="flex h-56 items-center justify-center text-xs text-[#64748B]">No activity in this period.</p>;
+    return <p className="flex h-56 items-center justify-center text-xs text-[var(--tm-64748b)]">No activity in this period.</p>;
   }
 
   const W = 640;
@@ -1175,14 +1175,14 @@ function TrendChart({ buckets, loading }: { buckets: Bucket[]; loading: boolean 
 
   return (
     <div>
-      <div className="mb-3 flex items-center gap-4 text-xs text-[#475569]">
+      <div className="mb-3 flex items-center gap-4 text-xs text-[var(--tm-475569)]">
         {Object.values(SERIES).map((s) => (
           <span key={s.label} className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-sm" style={{ background: s.color }} />
             {s.label}
           </span>
         ))}
-        <span className="ml-auto text-[#64748B]">
+        <span className="ml-auto text-[var(--tm-64748b)]">
           {hovered
             ? `${hovered.label}: ${hovered.created} created · ${hovered.completed} completed`
             : `${buckets.reduce((a, b) => a + b.created, 0)} created · ${buckets.reduce((a, b) => a + b.completed, 0)} completed`}
@@ -1191,8 +1191,8 @@ function TrendChart({ buckets, loading }: { buckets: Bucket[]; loading: boolean 
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Briefs created versus completed over time" onMouseLeave={() => setHover(null)}>
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} stroke="#F1F5F9" strokeWidth={1} />
-            <text x={pad.l - 6} y={y(t) + 3} textAnchor="end" fontSize={10} fill="#94A3B8">
+            <line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} style={{ stroke: "var(--tm-f1f5f9)" }} strokeWidth={1} />
+            <text x={pad.l - 6} y={y(t) + 3} textAnchor="end" fontSize={10} style={{ fill: "var(--tm-94a3b8)" }}>
               {t}
             </text>
           </g>
@@ -1202,7 +1202,7 @@ function TrendChart({ buckets, loading }: { buckets: Bucket[]; loading: boolean 
           const active = hover === i;
           return (
             <g key={b.key} onMouseEnter={() => setHover(i)}>
-              <rect x={pad.l + slot * i} y={pad.t} width={slot} height={innerH} fill={active ? "#F8FAFC" : "transparent"} />
+              <rect x={pad.l + slot * i} y={pad.t} width={slot} height={innerH} style={{ fill: active ? "var(--tm-f8fafc)" : "transparent" }} />
               {b.created > 0 && (
                 <rect x={cx - barW - 1} y={y(b.created)} width={barW} height={y(0) - y(b.created)} rx={3} fill={SERIES.created.color}>
                   <title>{`${b.label}: ${b.created} created`}</title>
@@ -1214,14 +1214,14 @@ function TrendChart({ buckets, loading }: { buckets: Bucket[]; loading: boolean 
                 </rect>
               )}
               {i % labelEvery === 0 && (
-                <text x={cx} y={H - 8} textAnchor="middle" fontSize={10} fill="#64748B">
+                <text x={cx} y={H - 8} textAnchor="middle" fontSize={10} style={{ fill: "var(--tm-64748b)" }}>
                   {b.label}
                 </text>
               )}
             </g>
           );
         })}
-        <line x1={pad.l} x2={W - pad.r} y1={y(0)} y2={y(0)} stroke="#CBD5E1" strokeWidth={1} />
+        <line x1={pad.l} x2={W - pad.r} y1={y(0)} y2={y(0)} style={{ stroke: "var(--tm-cbd5e1)" }} strokeWidth={1} />
       </svg>
     </div>
   );
@@ -1237,7 +1237,7 @@ function StatusDistribution({
   loading: boolean;
 }) {
   if (loading) return <SkeletonLines />;
-  if (total === 0) return <p className="text-xs text-[#64748B]">No briefs in this period.</p>;
+  if (total === 0) return <p className="text-xs text-[var(--tm-64748b)]">No briefs in this period.</p>;
   return (
     <div>
       <div className="flex h-3 w-full gap-0.5 overflow-hidden rounded-full" role="img" aria-label="Status distribution">
@@ -1250,17 +1250,17 @@ function StatusDistribution({
           />
         ))}
       </div>
-      <ul className="mt-4 divide-y divide-[#F1F5F9]">
+      <ul className="mt-4 divide-y divide-[var(--tm-f1f5f9)]">
         {rows.map((r) => {
           const pct = Math.round((r.count / total) * 100);
           return (
             <li key={r.id} className="flex items-center justify-between py-2 text-xs">
-              <span className="inline-flex min-w-0 items-center gap-2 font-medium text-[#0F172A]">
+              <span className="inline-flex min-w-0 items-center gap-2 font-medium text-[var(--tm-0f172a)]">
                 <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${getOptionDotClass(r.color)}`} />
                 <span className="truncate">{r.label}</span>
               </span>
-              <span className="tabular-nums text-[#475569]">
-                {r.count} <span className="inline-block w-10 text-right text-[#94A3B8]">{pct}%</span>
+              <span className="tabular-nums text-[var(--tm-475569)]">
+                {r.count} <span className="inline-block w-10 text-right text-[var(--tm-94a3b8)]">{pct}%</span>
               </span>
             </li>
           );
@@ -1272,12 +1272,12 @@ function StatusDistribution({
 
 function BreakdownTable({ rows, loading }: { rows: BreakdownRow[]; loading: boolean }) {
   if (loading) return <SkeletonLines />;
-  if (rows.length === 0) return <p className="text-xs text-[#64748B]">No briefs in this period.</p>;
+  if (rows.length === 0) return <p className="text-xs text-[var(--tm-64748b)]">No briefs in this period.</p>;
   return (
     <div className="-mx-1 overflow-x-auto">
       <table className="w-full min-w-[420px] text-xs">
         <thead>
-          <tr className="border-b border-[#E2E8F0] text-[10px] font-semibold tracking-wide text-[#94A3B8] uppercase">
+          <tr className="border-b border-[var(--tm-e2e8f0)] text-[10px] font-semibold tracking-wide text-[var(--tm-94a3b8)] uppercase">
             <th className="px-1 py-2 text-left">Name</th>
             <th className="px-1 py-2 text-right">Total</th>
             <th className="px-1 py-2 text-right">Done</th>
@@ -1286,27 +1286,27 @@ function BreakdownTable({ rows, loading }: { rows: BreakdownRow[]; loading: bool
             <th className="w-32 px-1 py-2 text-left">Completion</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#F1F5F9]">
+        <tbody className="divide-y divide-[var(--tm-f1f5f9)]">
           {rows.map((r) => (
             <tr key={r.id}>
               <td className="max-w-[10rem] px-1 py-2">
-                <span className="inline-flex min-w-0 items-center gap-2 font-medium text-[#0F172A]">
+                <span className="inline-flex min-w-0 items-center gap-2 font-medium text-[var(--tm-0f172a)]">
                   <span className={`h-2 w-2 shrink-0 rounded-full ${getOptionDotClass(r.color)}`} />
                   <span className="truncate">{r.label}</span>
                 </span>
               </td>
-              <td className="px-1 py-2 text-right font-semibold tabular-nums text-[#0F172A]">{r.total}</td>
-              <td className="px-1 py-2 text-right tabular-nums text-[#475569]">{r.done}</td>
-              <td className="px-1 py-2 text-right tabular-nums text-[#475569]">{r.open}</td>
-              <td className={`px-1 py-2 text-right tabular-nums ${r.overdue ? "font-semibold text-red-600" : "text-[#CBD5E1]"}`}>
+              <td className="px-1 py-2 text-right font-semibold tabular-nums text-[var(--tm-0f172a)]">{r.total}</td>
+              <td className="px-1 py-2 text-right tabular-nums text-[var(--tm-475569)]">{r.done}</td>
+              <td className="px-1 py-2 text-right tabular-nums text-[var(--tm-475569)]">{r.open}</td>
+              <td className={`px-1 py-2 text-right tabular-nums ${r.overdue ? "font-semibold text-red-600" : "text-[var(--tm-cbd5e1)]"}`}>
                 {r.overdue}
               </td>
               <td className="px-1 py-2">
                 <div className="flex items-center gap-2">
-                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#F1F5F9]">
-                    <div className="h-full rounded-full bg-[#059669]" style={{ width: `${r.rate}%` }} />
+                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--tm-f1f5f9)]">
+                    <div className="h-full rounded-full bg-[var(--tm-059669)]" style={{ width: `${r.rate}%` }} />
                   </div>
-                  <span className="w-8 text-right tabular-nums text-[#475569]">{r.rate}%</span>
+                  <span className="w-8 text-right tabular-nums text-[var(--tm-475569)]">{r.rate}%</span>
                 </div>
               </td>
             </tr>
@@ -1326,18 +1326,18 @@ function AttentionList({
   empty: string;
   render: (t: TaskItem) => React.ReactNode;
 }) {
-  if (items.length === 0) return <p className="text-xs text-[#64748B]">{empty}</p>;
+  if (items.length === 0) return <p className="text-xs text-[var(--tm-64748b)]">{empty}</p>;
   const shown = items.slice(0, 8);
   return (
-    <ul className="divide-y divide-[#F1F5F9]">
+    <ul className="divide-y divide-[var(--tm-f1f5f9)]">
       {shown.map((t) => (
         <li key={t.id} className="flex items-center justify-between gap-3 py-2 text-xs">
-          <span className="min-w-0 truncate font-medium text-[#0F172A]">{t.deliverable_name}</span>
+          <span className="min-w-0 truncate font-medium text-[var(--tm-0f172a)]">{t.deliverable_name}</span>
           <span className="shrink-0 whitespace-nowrap">{render(t)}</span>
         </li>
       ))}
       {items.length > shown.length && (
-        <li className="pt-2 text-[11px] text-[#94A3B8]">+{items.length - shown.length} more</li>
+        <li className="pt-2 text-[11px] text-[var(--tm-94a3b8)]">+{items.length - shown.length} more</li>
       )}
     </ul>
   );

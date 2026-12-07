@@ -11,23 +11,23 @@ export function TasksTableRowsSkeleton({ rows = 5 }: { rows?: number }) {
   return (
     <>
       {Array.from({ length: rows }).map((_, i) => (
-        <tr key={i} className="border-b border-[#E2E8F0] last:border-b-0">
-          <td className="border-r border-[#E2E8F0] px-3 py-3">
+        <tr key={i} className="border-b border-[var(--tm-e2e8f0)] last:border-b-0">
+          <td className="border-r border-[var(--tm-e2e8f0)] px-3 py-3">
             <div className="h-4 w-3/4 animate-pulse rounded bg-slate-200" />
           </td>
-          <td className="border-r border-[#E2E8F0] px-3 py-3">
-            <div className="h-5 w-24 animate-pulse rounded-md bg-[#EFF6FF]" />
+          <td className="border-r border-[var(--tm-e2e8f0)] px-3 py-3">
+            <div className="h-5 w-24 animate-pulse rounded-md bg-[var(--tm-eff6ff)]" />
           </td>
-          <td className="border-r border-[#E2E8F0] px-3 py-3">
+          <td className="border-r border-[var(--tm-e2e8f0)] px-3 py-3">
             <div className="h-5 w-20 animate-pulse rounded-md bg-slate-100" />
           </td>
-          <td className="border-r border-[#E2E8F0] px-3 py-3">
+          <td className="border-r border-[var(--tm-e2e8f0)] px-3 py-3">
             <div className="h-5 w-24 animate-pulse rounded-md bg-slate-100" />
           </td>
-          <td className="border-r border-[#E2E8F0] px-3 py-3">
+          <td className="border-r border-[var(--tm-e2e8f0)] px-3 py-3">
             <div className="h-5 w-16 animate-pulse rounded-md bg-slate-100" />
           </td>
-          <td className="border-r border-[#E2E8F0] px-3 py-3">
+          <td className="border-r border-[var(--tm-e2e8f0)] px-3 py-3">
             <div className="h-4 w-20 animate-pulse rounded bg-slate-200" />
           </td>
           <td className="px-3 py-3">
@@ -46,9 +46,9 @@ export function TasksCardListSkeleton({ count = 4 }: { count?: number }) {
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
-          className="rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-xs"
+          className="rounded-xl border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] p-4 shadow-xs"
         >
-          <div className="border-b border-[#E2E8F0] pb-3">
+          <div className="border-b border-[var(--tm-e2e8f0)] pb-3">
             <div className="h-5 w-2/3 animate-pulse rounded bg-slate-200" />
           </div>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -75,7 +75,7 @@ export function TasksSkeleton() {
           <div className="h-4 w-80 max-w-full animate-pulse rounded-md bg-slate-100" />
         </div>
 
-        <div className="flex flex-col gap-3 border-b border-[#E2E8F0] pb-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-b border-[var(--tm-e2e8f0)] pb-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="h-6 w-28 animate-pulse rounded bg-slate-200" />
           <div className="flex items-center gap-2.5">
             <div className="h-8 w-44 animate-pulse rounded-lg bg-slate-100" />
@@ -88,14 +88,14 @@ export function TasksSkeleton() {
           <TasksCardListSkeleton count={4} />
         </div>
 
-        <div className="hidden lg:block rounded-xl border border-[#E2E8F0] bg-white shadow-xs">
+        <div className="hidden lg:block rounded-xl border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] shadow-xs">
           <table className="w-full table-fixed border-collapse text-left">
             <thead>
-              <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC]">
+              <tr className="border-b border-[var(--tm-e2e8f0)] bg-[var(--tm-f8fafc)]">
                 {Array.from({ length: 6 }).map((_, i) => (
                   <th
                     key={i}
-                    className="border-r border-[#E2E8F0] px-3 py-3 last:border-r-0"
+                    className="border-r border-[var(--tm-e2e8f0)] px-3 py-3 last:border-r-0"
                   >
                     <div className="h-3.5 w-24 animate-pulse rounded bg-slate-200" />
                   </th>
@@ -125,7 +125,7 @@ export function CalendarSkeleton() {
           <div className="h-9 w-56 animate-pulse rounded-lg bg-slate-200" />
         </div>
 
-        <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-xs">
+        <div className="rounded-xl border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] p-4 shadow-xs">
           <div className="mb-4 flex items-center justify-between">
             <div className="h-8 w-44 animate-pulse rounded-lg bg-slate-200" />
             <div className="h-8 w-36 animate-pulse rounded-lg bg-slate-100" />
@@ -134,7 +134,7 @@ export function CalendarSkeleton() {
             {Array.from({ length: 35 }).map((_, i) => (
               <div
                 key={i}
-                className="h-24 animate-pulse rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]"
+                className="h-24 animate-pulse rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-f8fafc)]"
               />
             ))}
           </div>
@@ -158,7 +158,7 @@ export function ReportsSkeleton() {
           {Array.from({ length: 4 }).map((_, i) => (
             <div
               key={i}
-              className="h-28 animate-pulse rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs"
+              className="h-28 animate-pulse rounded-xl border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] p-5 shadow-xs"
             />
           ))}
         </div>
@@ -167,12 +167,12 @@ export function ReportsSkeleton() {
           {Array.from({ length: 3 }).map((_, i) => (
             <div
               key={i}
-              className="h-48 animate-pulse rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs"
+              className="h-48 animate-pulse rounded-xl border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] p-5 shadow-xs"
             />
           ))}
         </div>
 
-        <div className="h-64 animate-pulse rounded-xl border border-[#E2E8F0] bg-white shadow-xs" />
+        <div className="h-64 animate-pulse rounded-xl border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] shadow-xs" />
       </div>
     </ShellSkeleton>
   );

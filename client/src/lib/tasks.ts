@@ -45,6 +45,7 @@ export type TaskPatch = Partial<
     | "status_id"
     | "start_date"
     | "end_date"
+    | "completed_at"
     | "description"
     | "priority"
     | "position"
@@ -96,8 +97,8 @@ export const PRIORITIES: {
   {
     value: "normal",
     label: "Normal",
-    flagClass: "text-[#2563EB]",
-    badgeClass: "bg-[#EFF6FF] text-[#2563EB] border-[#DBEAFE]",
+    flagClass: "text-[var(--tm-2563eb)]",
+    badgeClass: "bg-[var(--tm-eff6ff)] text-[var(--tm-2563eb)] border-[var(--tm-dbeafe)]",
     rank: 2,
   },
   {
@@ -142,7 +143,7 @@ export function getOptionBadgeClasses(color: string): string {
     case "slate":
       return "bg-slate-50 text-slate-600 border-slate-200";
     default:
-      return "bg-[#EFF6FF] text-[#2563EB] border-[#DBEAFE]";
+      return "bg-[var(--tm-eff6ff)] text-[var(--tm-2563eb)] border-[var(--tm-dbeafe)]";
   }
 }
 
@@ -163,7 +164,7 @@ export function getOptionDotClass(color: string): string {
     case "slate":
       return "bg-slate-400";
     default:
-      return "bg-[#2563EB]";
+      return "bg-[var(--tm-2563eb)]";
   }
 }
 

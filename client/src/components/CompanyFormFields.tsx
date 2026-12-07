@@ -40,7 +40,7 @@ export function CompanyFormFields({
   return (
     <div className="space-y-5">
       {/* Live switcher preview */}
-      <div className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3">
+      <div className="flex items-center justify-between rounded-xl border border-[var(--tm-e2e8f0)] bg-[var(--tm-f8fafc)] px-4 py-3">
         <div className="flex min-w-0 items-center gap-3">
           <span
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-semibold text-white shadow-xs transition-colors"
@@ -49,16 +49,16 @@ export function CompanyFormFields({
             {previewLetter}
           </span>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-[#0F172A]">
+            <p className="truncate text-sm font-semibold text-[var(--tm-0f172a)]">
               {previewName}
             </p>
-            <p className="truncate text-xs text-[#64748B]">
+            <p className="truncate text-xs text-[var(--tm-64748b)]">
               {values.position.trim() || "Position"} ·{" "}
               {values.employmentType === "full_time" ? "Full-time" : "Part-time"}
             </p>
           </div>
         </div>
-        <span className="shrink-0 rounded-md bg-white px-2 py-1 text-[11px] font-medium text-[#64748B] ring-1 ring-[#E2E8F0]">
+        <span className="shrink-0 rounded-md bg-[var(--tm-surface)] px-2 py-1 text-[11px] font-medium text-[var(--tm-64748b)] ring-1 ring-[var(--tm-e2e8f0)]">
           Preview
         </span>
       </div>
@@ -67,12 +67,12 @@ export function CompanyFormFields({
       <div>
         <label
           htmlFor={`${idPrefix}-name`}
-          className="block text-sm font-medium text-[#0F172A]"
+          className="block text-sm font-medium text-[var(--tm-0f172a)]"
         >
           Name of Company <span className="text-red-500">*</span>
         </label>
         <div className="relative mt-1.5">
-          <Building2 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
+          <Building2 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--tm-64748b)]" />
           <input
             id={`${idPrefix}-name`}
             type="text"
@@ -87,10 +87,10 @@ export function CompanyFormFields({
             placeholder="Acme Corporation"
             aria-invalid={Boolean(error)}
             aria-describedby={error ? `${idPrefix}-name-error` : undefined}
-            className={`block w-full rounded-lg border bg-white py-2.5 pr-3.5 pl-10 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:outline-none focus:ring-2 ${
+            className={`block w-full rounded-lg border bg-[var(--tm-surface)] py-2.5 pr-3.5 pl-10 text-sm text-[var(--tm-0f172a)] placeholder:text-[var(--tm-64748b)] focus:outline-none focus:ring-2 ${
               error
                 ? "border-red-300 focus:border-red-500 focus:ring-red-100"
-                : "border-[#E2E8F0] focus:border-[#2563EB] focus:ring-[#DBEAFE]"
+                : "border-[var(--tm-e2e8f0)] focus:border-[var(--tm-2563eb)] focus:ring-[var(--tm-dbeafe)]"
             }`}
           />
         </div>
@@ -110,12 +110,12 @@ export function CompanyFormFields({
         <div>
           <label
             htmlFor={`${idPrefix}-date`}
-            className="block text-sm font-medium text-[#0F172A]"
+            className="block text-sm font-medium text-[var(--tm-0f172a)]"
           >
             Date Started
           </label>
           <div className="relative mt-1.5">
-            <Calendar className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
+            <Calendar className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--tm-64748b)]" />
             <input
               id={`${idPrefix}-date`}
               type="date"
@@ -123,7 +123,7 @@ export function CompanyFormFields({
               onChange={(e) =>
                 onChange({ ...values, dateStarted: e.target.value })
               }
-              className="block w-full rounded-lg border border-[#E2E8F0] bg-white py-2.5 pr-3.5 pl-10 text-sm text-[#0F172A] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#DBEAFE]"
+              className="block w-full rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] py-2.5 pr-3.5 pl-10 text-sm text-[var(--tm-0f172a)] focus:border-[var(--tm-2563eb)] focus:outline-none focus:ring-2 focus:ring-[var(--tm-dbeafe)]"
             />
           </div>
         </div>
@@ -131,12 +131,12 @@ export function CompanyFormFields({
         <div>
           <label
             htmlFor={`${idPrefix}-position`}
-            className="block text-sm font-medium text-[#0F172A]"
+            className="block text-sm font-medium text-[var(--tm-0f172a)]"
           >
             Position
           </label>
           <div className="relative mt-1.5">
-            <Briefcase className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
+            <Briefcase className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--tm-64748b)]" />
             <input
               id={`${idPrefix}-position`}
               type="text"
@@ -146,7 +146,7 @@ export function CompanyFormFields({
                 onChange({ ...values, position: e.target.value })
               }
               placeholder="e.g. Software Engineer"
-              className="block w-full rounded-lg border border-[#E2E8F0] bg-white py-2.5 pr-3.5 pl-10 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#DBEAFE]"
+              className="block w-full rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] py-2.5 pr-3.5 pl-10 text-sm text-[var(--tm-0f172a)] placeholder:text-[var(--tm-64748b)] focus:border-[var(--tm-2563eb)] focus:outline-none focus:ring-2 focus:ring-[var(--tm-dbeafe)]"
             />
           </div>
         </div>
@@ -154,13 +154,13 @@ export function CompanyFormFields({
 
       {/* Employment Type: Full time or Part time */}
       <div>
-        <span className="block text-sm font-medium text-[#0F172A]">
+        <span className="block text-sm font-medium text-[var(--tm-0f172a)]">
           Employment Type
         </span>
         <div
           role="radiogroup"
           aria-label="Employment Type"
-          className="mt-1.5 grid grid-cols-2 gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-1"
+          className="mt-1.5 grid grid-cols-2 gap-2 rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-f8fafc)] p-1"
         >
           {(
             [
@@ -180,8 +180,8 @@ export function CompanyFormFields({
                 }
                 className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                   active
-                    ? "bg-white text-[#2563EB] shadow-xs ring-1 ring-[#DBEAFE]"
-                    : "text-[#64748B] hover:text-[#0F172A]"
+                    ? "bg-[var(--tm-surface)] text-[var(--tm-2563eb)] shadow-xs ring-1 ring-[var(--tm-dbeafe)]"
+                    : "text-[var(--tm-64748b)] hover:text-[var(--tm-0f172a)]"
                 }`}
               >
                 {option.label}
@@ -194,10 +194,10 @@ export function CompanyFormFields({
       {/* Dropdown Color Picker */}
       <div>
         <div className="flex items-center justify-between">
-          <span className="block text-sm font-medium text-[#0F172A]">
+          <span className="block text-sm font-medium text-[var(--tm-0f172a)]">
             Company Color
           </span>
-          <span className="text-xs text-[#64748B]">
+          <span className="text-xs text-[var(--tm-64748b)]">
             {selectedColorObj.label}
           </span>
         </div>
@@ -219,7 +219,7 @@ export function CompanyFormFields({
                 onClick={() => onChange({ ...values, color: swatch.hex })}
                 className={`flex h-8 w-8 items-center justify-center rounded-lg text-white transition-transform focus:outline-none ${
                   selected
-                    ? "scale-105 ring-2 ring-[#0F172A] ring-offset-2"
+                    ? "scale-105 ring-2 ring-[var(--tm-0f172a)] ring-offset-2"
                     : "hover:scale-105"
                 }`}
                 style={{ backgroundColor: swatch.hex }}

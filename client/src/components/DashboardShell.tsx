@@ -55,7 +55,7 @@ export function DashboardShell({
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[var(--tm-surface)]">
       <div className="print:hidden">
         <Sidebar
           isOpen={sidebarOpen}

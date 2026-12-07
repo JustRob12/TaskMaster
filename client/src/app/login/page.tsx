@@ -69,7 +69,7 @@ export default function LoginPage() {
         <div>
           <label
             htmlFor="email"
-            className="block text-sm font-medium text-[#0F172A]"
+            className="block text-sm font-medium text-[var(--tm-0f172a)]"
           >
             Email
           </label>
@@ -81,14 +81,14 @@ export default function LoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="mt-1.5 block w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#DBEAFE]"
+            className="mt-1.5 block w-full rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] px-3.5 py-2.5 text-sm text-[var(--tm-0f172a)] placeholder:text-[var(--tm-64748b)] focus:border-[var(--tm-2563eb)] focus:outline-none focus:ring-2 focus:ring-[var(--tm-dbeafe)]"
           />
         </div>
 
         <div>
           <label
             htmlFor="password"
-            className="block text-sm font-medium text-[#0F172A]"
+            className="block text-sm font-medium text-[var(--tm-0f172a)]"
           >
             Password
           </label>
@@ -100,14 +100,14 @@ export default function LoginPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Enter your password"
-            className="mt-1.5 block w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#DBEAFE]"
+            className="mt-1.5 block w-full rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] px-3.5 py-2.5 text-sm text-[var(--tm-0f172a)] placeholder:text-[var(--tm-64748b)] focus:border-[var(--tm-2563eb)] focus:outline-none focus:ring-2 focus:ring-[var(--tm-dbeafe)]"
           />
         </div>
 
         <button
           type="submit"
           disabled={loading}
-          className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#DBEAFE] disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--tm-2563eb)] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--tm-1d4ed8)] focus:outline-none focus:ring-2 focus:ring-[var(--tm-dbeafe)] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading && <Loader2 className="h-4 w-4 animate-spin" />}
           <span>{loading ? "Signing in..." : "Sign in"}</span>

@@ -209,10 +209,10 @@ export function TaskBoard({
     return (
       <div className="flex gap-4 overflow-hidden">
         {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="w-72 shrink-0 space-y-2.5 rounded-xl bg-[#F1F5F9] p-3">
+          <div key={i} className="w-72 shrink-0 space-y-2.5 rounded-xl bg-[var(--tm-f1f5f9)] p-3">
             <div className="h-4 w-24 animate-pulse rounded bg-slate-200" />
             {Array.from({ length: 3 - (i % 2) }).map((__, j) => (
-              <div key={j} className="h-24 animate-pulse rounded-lg bg-white" />
+              <div key={j} className="h-24 animate-pulse rounded-lg bg-[var(--tm-surface)]" />
             ))}
           </div>
         ))}
@@ -232,7 +232,7 @@ export function TaskBoard({
           type="button"
           onClick={() => scrollByColumns(-1)}
           aria-label="Scroll board left"
-          className="absolute top-1/2 left-2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#E2E8F0] bg-white/95 text-[#334155] shadow-md backdrop-blur transition hover:bg-white hover:text-[#2563EB]"
+          className="absolute top-1/2 left-2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)]/95 text-[var(--tm-334155)] shadow-md backdrop-blur transition hover:bg-[var(--tm-surface)] hover:text-[var(--tm-2563eb)]"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -242,7 +242,7 @@ export function TaskBoard({
           type="button"
           onClick={() => scrollByColumns(1)}
           aria-label="Scroll board right"
-          className="absolute top-1/2 right-2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#E2E8F0] bg-white/95 text-[#334155] shadow-md backdrop-blur transition hover:bg-white hover:text-[#2563EB]"
+          className="absolute top-1/2 right-2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)]/95 text-[var(--tm-334155)] shadow-md backdrop-blur transition hover:bg-[var(--tm-surface)] hover:text-[var(--tm-2563eb)]"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
@@ -264,13 +264,13 @@ export function TaskBoard({
           return (
             <div key={id} className="flex items-start gap-4">
             {draggingColumnId && columnInsertIndex === statusIndex && statusIndex >= 0 && (
-              <div className="w-1 shrink-0 self-stretch rounded-full bg-[#2563EB]" aria-hidden="true" />
+              <div className="w-1 shrink-0 self-stretch rounded-full bg-[var(--tm-2563eb)]" aria-hidden="true" />
             )}
             <section
               key={id}
               aria-label={status?.name ?? "No Status"}
-              className={`flex max-h-[calc(100vh-15rem)] w-[18rem] shrink-0 flex-col rounded-xl border bg-white transition-[colors,opacity] ${
-                isDropCol ? "border-[#2563EB] ring-2 ring-[#BFDBFE]" : "border-[#E2E8F0]"
+              className={`flex max-h-[calc(100vh-15rem)] w-[18rem] shrink-0 flex-col rounded-xl border bg-[var(--tm-surface)] transition-[colors,opacity] ${
+                isDropCol ? "border-[var(--tm-2563eb)] ring-2 ring-[var(--tm-bfdbfe)]" : "border-[var(--tm-e2e8f0)]"
               } ${isDraggedColumn ? "opacity-40" : ""}`}
               style={{
                 backgroundImage: getStatusTint(status?.color ?? "slate", isDropCol ? 0.24 : 0.16, isDropCol ? 0.08 : 0.04),
@@ -364,7 +364,7 @@ export function TaskBoard({
                 {isDropCol && dropTarget && dropTarget.index >= colTasks.length && <DropLine />}
 
                 {colTasks.length === 0 && !isDropCol && (
-                  <p className="rounded-lg border border-dashed border-slate-300/80 bg-white/40 px-3 py-6 text-center text-xs text-[#94A3B8]">
+                  <p className="rounded-lg border border-dashed border-slate-300/80 bg-[var(--tm-surface)]/40 px-3 py-6 text-center text-xs text-[var(--tm-94a3b8)]">
                     Drop tasks here
                   </p>
                 )}
@@ -373,7 +373,7 @@ export function TaskBoard({
               <button
                 type="button"
                 onClick={() => onNewTask(id === NO_STATUS ? null : id)}
-                className="m-2 mt-0 flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-left text-xs font-medium text-[#64748B] transition-colors hover:bg-white/70 hover:text-[#0F172A]"
+                className="m-2 mt-0 flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-left text-xs font-medium text-[var(--tm-64748b)] transition-colors hover:bg-[var(--tm-surface)]/70 hover:text-[var(--tm-0f172a)]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Add task
@@ -382,7 +382,7 @@ export function TaskBoard({
             {draggingColumnId &&
               statusIndex === taskStatuses.length - 1 &&
               columnInsertIndex === taskStatuses.length && (
-                <div className="w-1 shrink-0 self-stretch rounded-full bg-[#2563EB]" aria-hidden="true" />
+                <div className="w-1 shrink-0 self-stretch rounded-full bg-[var(--tm-2563eb)]" aria-hidden="true" />
               )}
             </div>
           );
@@ -396,7 +396,7 @@ export function TaskBoard({
 }
 
 function DropLine() {
-  return <div className="my-1 h-0.5 rounded-full bg-[#2563EB]" />;
+  return <div className="my-1 h-0.5 rounded-full bg-[var(--tm-2563eb)]" />;
 }
 
 function BoardCard({
@@ -438,7 +438,7 @@ function BoardCard({
       role="button"
       tabIndex={0}
       data-board-card
-      className={`group cursor-pointer rounded-lg border border-[#E2E8F0] bg-white p-3 shadow-xs transition-all hover:border-[#BFDBFE] hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+      className={`group cursor-pointer rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] p-3 shadow-xs transition-all hover:border-[var(--tm-bfdbfe)] hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--tm-2563eb)] ${
         dragging ? "rotate-1 opacity-40" : ""
       }`}
     >
@@ -451,7 +451,7 @@ function BoardCard({
           }}
           aria-label={isDone ? "Mark as not complete" : "Mark as complete"}
           title={isDone ? "Mark as not complete" : "Mark as complete"}
-          className="mt-px shrink-0 text-[#94A3B8] transition-colors hover:text-emerald-600"
+          className="mt-px shrink-0 text-[var(--tm-94a3b8)] transition-colors hover:text-emerald-600"
         >
           {isDone ? (
             <CheckCircle2 className="h-4 w-4 text-emerald-500" />
@@ -461,7 +461,7 @@ function BoardCard({
         </button>
         <p
           className={`min-w-0 flex-1 text-sm leading-snug font-medium break-words ${
-            isDone ? "text-[#64748B] line-through decoration-slate-300" : "text-[#0F172A]"
+            isDone ? "text-[var(--tm-64748b)] line-through decoration-slate-300" : "text-[var(--tm-0f172a)]"
           }`}
         >
           {task.deliverable_name}
@@ -480,7 +480,7 @@ function BoardCard({
           <DueDateChip task={task} isDone={isDone} />
           <PriorityFlag priority={task.priority} showLabel={false} />
           {task.description && (
-            <span className="text-[11px] text-[#94A3B8]" title="Has notes">
+            <span className="text-[11px] text-[var(--tm-94a3b8)]" title="Has notes">
               ≡ Notes
             </span>
           )}
@@ -568,14 +568,14 @@ function ColumnHeader({
               setName(status.name);
             }
           }}
-          className="min-w-0 flex-1 rounded-md border border-[#2563EB] bg-white px-2 py-0.5 text-xs font-semibold text-[#0F172A] focus:outline-none"
+          className="min-w-0 flex-1 rounded-md border border-[var(--tm-2563eb)] bg-[var(--tm-surface)] px-2 py-0.5 text-xs font-semibold text-[var(--tm-0f172a)] focus:outline-none"
         />
       ) : (
         <div className="group/handle flex min-w-0 items-center gap-2">
           {status && (
             <GripVertical
               aria-hidden="true"
-              className="-ml-1.5 h-3.5 w-3.5 shrink-0 text-[#94A3B8] opacity-40 transition-opacity group-hover/handle:opacity-100"
+              className="-ml-1.5 h-3.5 w-3.5 shrink-0 text-[var(--tm-94a3b8)] opacity-40 transition-opacity group-hover/handle:opacity-100"
             />
           )}
           <span
@@ -583,10 +583,10 @@ function ColumnHeader({
               status ? getOptionDotClass(status.color) : "bg-slate-400"
             }`}
           />
-          <h3 className="truncate text-xs font-semibold tracking-wide text-[#0F172A] uppercase">
+          <h3 className="truncate text-xs font-semibold tracking-wide text-[var(--tm-0f172a)] uppercase">
             {status?.name ?? "No Status"}
           </h3>
-          <span className="rounded-full bg-white px-1.5 py-px text-[11px] font-medium text-[#64748B]">
+          <span className="rounded-full bg-[var(--tm-surface)] px-1.5 py-px text-[11px] font-medium text-[var(--tm-64748b)]">
             {count}
           </span>
           {status?.is_complete && (
@@ -603,13 +603,13 @@ function ColumnHeader({
             type="button"
             onClick={() => setMenuOpen((p) => !p)}
             aria-label={`${status.name} column options`}
-            className="rounded-md p-1 text-[#64748B] hover:bg-white hover:text-[#0F172A]"
+            className="rounded-md p-1 text-[var(--tm-64748b)] hover:bg-[var(--tm-surface)] hover:text-[var(--tm-0f172a)]"
           >
             <MoreHorizontal className="h-4 w-4" />
           </button>
 
           {menuOpen && (
-            <div className="absolute right-0 z-40 mt-1 w-56 rounded-xl border border-[#E2E8F0] bg-white p-1.5 text-xs shadow-lg">
+            <div className="absolute right-0 z-40 mt-1 w-56 rounded-xl border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] p-1.5 text-xs shadow-lg">
               <MenuItem
                 icon={Pencil}
                 label="Rename"
@@ -648,8 +648,8 @@ function ColumnHeader({
                 />
               )}
 
-              <div className="my-1.5 border-t border-[#E2E8F0] px-2 pt-2">
-                <p className="mb-1.5 text-[11px] font-medium text-[#64748B]">Color</p>
+              <div className="my-1.5 border-t border-[var(--tm-e2e8f0)] px-2 pt-2">
+                <p className="mb-1.5 text-[11px] font-medium text-[var(--tm-64748b)]">Color</p>
                 <div className="flex flex-wrap gap-1.5">
                   {STATUS_COLOR_CHOICES.map((c) => (
                     <button
@@ -665,10 +665,10 @@ function ColumnHeader({
                 </div>
               </div>
 
-              <div className="border-t border-[#E2E8F0] pt-1">
+              <div className="border-t border-[var(--tm-e2e8f0)] pt-1">
                 {confirmDelete ? (
                   <div className="space-y-1.5 p-2">
-                    <p className="text-[11px] text-[#475569]">
+                    <p className="text-[11px] text-[var(--tm-475569)]">
                       Delete “{status.name}”? Its {count} task{count === 1 ? "" : "s"} move to No Status.
                     </p>
                     <div className="flex gap-1.5">
@@ -686,7 +686,7 @@ function ColumnHeader({
                       <button
                         type="button"
                         onClick={() => setConfirmDelete(false)}
-                        className="rounded-md border border-[#E2E8F0] px-2 py-1 text-[#475569]"
+                        className="rounded-md border border-[var(--tm-e2e8f0)] px-2 py-1 text-[var(--tm-475569)]"
                       >
                         Cancel
                       </button>
@@ -727,7 +727,7 @@ function MenuItem({
       className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left ${
         danger
           ? "text-red-600 hover:bg-red-50"
-          : "text-[#0F172A] hover:bg-[#F8FAFC]"
+          : "text-[var(--tm-0f172a)] hover:bg-[var(--tm-f8fafc)]"
       }`}
     >
       <Icon className="h-3.5 w-3.5" />
@@ -759,7 +759,7 @@ function AddStatusColumn({ onCreate }: { onCreate: (name: string) => Promise<voi
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex w-[18rem] shrink-0 items-center gap-1.5 rounded-xl border border-dashed border-[#CBD5E1] px-3 py-3 text-xs font-medium text-[#64748B] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
+        className="flex w-[18rem] shrink-0 items-center gap-1.5 rounded-xl border border-dashed border-[var(--tm-cbd5e1)] px-3 py-3 text-xs font-medium text-[var(--tm-64748b)] transition-colors hover:border-[var(--tm-2563eb)] hover:text-[var(--tm-2563eb)]"
       >
         <Plus className="h-3.5 w-3.5" />
         Add status
@@ -768,7 +768,7 @@ function AddStatusColumn({ onCreate }: { onCreate: (name: string) => Promise<voi
   }
 
   return (
-    <div className="w-[18rem] shrink-0 space-y-2 rounded-xl bg-[#F1F5F9] p-3">
+    <div className="w-[18rem] shrink-0 space-y-2 rounded-xl bg-[var(--tm-f1f5f9)] p-3">
       <input
         autoFocus
         value={value}
@@ -778,14 +778,14 @@ function AddStatusColumn({ onCreate }: { onCreate: (name: string) => Promise<voi
           if (e.key === "Escape") setOpen(false);
         }}
         placeholder="Status name, e.g. In Review"
-        className="w-full rounded-md border border-[#2563EB] bg-white px-2.5 py-1.5 text-sm focus:outline-none"
+        className="w-full rounded-md border border-[var(--tm-2563eb)] bg-[var(--tm-surface)] px-2.5 py-1.5 text-sm focus:outline-none"
       />
       <div className="flex gap-1.5">
         <button
           type="button"
           onClick={() => void submit()}
           disabled={!value.trim() || saving}
-          className="inline-flex items-center gap-1 rounded-md bg-[#2563EB] px-2.5 py-1 text-xs font-medium text-white disabled:opacity-50"
+          className="inline-flex items-center gap-1 rounded-md bg-[var(--tm-2563eb)] px-2.5 py-1 text-xs font-medium text-white disabled:opacity-50"
         >
           {saving && <Loader2 className="h-3 w-3 animate-spin" />}
           Add status
@@ -793,7 +793,7 @@ function AddStatusColumn({ onCreate }: { onCreate: (name: string) => Promise<voi
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="rounded-md px-2 py-1 text-xs text-[#64748B] hover:text-[#0F172A]"
+          className="rounded-md px-2 py-1 text-xs text-[var(--tm-64748b)] hover:text-[var(--tm-0f172a)]"
         >
           Cancel
         </button>

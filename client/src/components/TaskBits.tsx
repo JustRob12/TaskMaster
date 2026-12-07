@@ -56,7 +56,7 @@ export function PriorityFlag({
   if (!meta) return null;
   return (
     <span
-      className="inline-flex items-center gap-1 text-[11px] font-medium text-[#334155]"
+      className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--tm-334155)]"
       title={`${meta.label} priority`}
     >
       <Flag className={`h-3.5 w-3.5 ${meta.flagClass}`} fill="currentColor" />
@@ -82,7 +82,7 @@ export function DueDateChip({
         ? "text-amber-700 bg-amber-50 border-amber-200"
         : isDone
           ? "text-emerald-700 bg-emerald-50 border-emerald-200"
-          : "text-[#475569] bg-white border-[#E2E8F0]";
+          : "text-[var(--tm-475569)] bg-[var(--tm-surface)] border-[var(--tm-e2e8f0)]";
 
   const label =
     task.start_date && task.end_date
@@ -160,15 +160,15 @@ export function PrioritySelect({
             {meta.label}
           </span>
         ) : (
-          <span className="text-xs text-[#64748B] group-hover:text-[#0F172A]">
+          <span className="text-xs text-[var(--tm-64748b)] group-hover:text-[var(--tm-0f172a)]">
             Empty
           </span>
         )}
-        <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[#64748B] opacity-0 transition-opacity group-hover:opacity-100" />
+        <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[var(--tm-64748b)] opacity-0 transition-opacity group-hover:opacity-100" />
       </button>
 
       {open && (
-        <div className="absolute left-0 z-50 mt-1 w-44 rounded-xl border border-[#E2E8F0] bg-white p-1.5 shadow-lg">
+        <div className="absolute left-0 z-50 mt-1 w-44 rounded-xl border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] p-1.5 shadow-lg">
           {PRIORITIES.map((p) => (
             <button
               key={p.value}
@@ -177,13 +177,13 @@ export function PrioritySelect({
                 onChange(p.value);
                 setOpen(false);
               }}
-              className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-xs text-[#0F172A] hover:bg-[#F8FAFC]"
+              className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-xs text-[var(--tm-0f172a)] hover:bg-[var(--tm-f8fafc)]"
             >
               <span className="inline-flex items-center gap-2">
                 <Flag className={`h-3.5 w-3.5 ${p.flagClass}`} fill="currentColor" />
                 {p.label}
               </span>
-              {value === p.value && <Check className="h-3.5 w-3.5 text-[#2563EB]" />}
+              {value === p.value && <Check className="h-3.5 w-3.5 text-[var(--tm-2563eb)]" />}
             </button>
           ))}
           {value && (
@@ -193,7 +193,7 @@ export function PrioritySelect({
                 onChange(null);
                 setOpen(false);
               }}
-              className="mt-1 flex w-full items-center gap-1.5 rounded-lg border-t border-[#E2E8F0] px-2 pt-2 pb-1.5 text-left text-xs text-[#64748B] hover:text-[#0F172A]"
+              className="mt-1 flex w-full items-center gap-1.5 rounded-lg border-t border-[var(--tm-e2e8f0)] px-2 pt-2 pb-1.5 text-left text-xs text-[var(--tm-64748b)] hover:text-[var(--tm-0f172a)]"
             >
               <X className="h-3.5 w-3.5" />
               Clear priority

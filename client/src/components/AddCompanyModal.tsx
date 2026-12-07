@@ -109,22 +109,22 @@ export function AddCompanyModal({
       aria-labelledby="add-company-title"
     >
       <div
-        className="w-full max-w-lg rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-lg"
+        className="w-full max-w-lg rounded-xl border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] p-6 shadow-lg"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[#E2E8F0] pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--tm-e2e8f0)] pb-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--tm-eff6ff)] text-[var(--tm-2563eb)]">
               <Building2 className="h-5 w-5" />
             </div>
             <div>
               <h2
                 id="add-company-title"
-                className="text-lg font-semibold text-[#0F172A]"
+                className="text-lg font-semibold text-[var(--tm-0f172a)]"
               >
                 Add new company
               </h2>
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-[var(--tm-64748b)]">
                 Set up a new company workspace and choose its color.
               </p>
             </div>
@@ -132,7 +132,7 @@ export function AddCompanyModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-[#64748B] hover:bg-slate-100 hover:text-[#0F172A]"
+            className="rounded-lg p-1.5 text-[var(--tm-64748b)] hover:bg-slate-100 hover:text-[var(--tm-0f172a)]"
             aria-label="Close modal"
           >
             <X className="h-4 w-4" />
@@ -149,19 +149,19 @@ export function AddCompanyModal({
             autoFocus
           />
 
-          <div className="flex items-center justify-end gap-2.5 border-t border-[#E2E8F0] pt-4">
+          <div className="flex items-center justify-end gap-2.5 border-t border-[var(--tm-e2e8f0)] pt-4">
             <button
               type="button"
               onClick={onClose}
               disabled={loading}
-              className="rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-medium text-[#0F172A] transition-colors hover:bg-[#F8FAFC] disabled:opacity-50"
+              className="rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] px-4 py-2 text-sm font-medium text-[var(--tm-0f172a)] transition-colors hover:bg-[var(--tm-f8fafc)] disabled:opacity-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#DBEAFE] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-lg bg-[var(--tm-2563eb)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--tm-1d4ed8)] focus:outline-none focus:ring-2 focus:ring-[var(--tm-dbeafe)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading && <Loader2 className="h-4 w-4 animate-spin" />}
               <span>{loading ? "Adding..." : "Add company"}</span>

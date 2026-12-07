@@ -320,12 +320,12 @@ export function CalendarClient({
           {/* Header */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-2xl font-semibold tracking-tight text-[#0F172A]">
+              <h2 className="text-2xl font-semibold tracking-tight text-[var(--tm-0f172a)]">
                 Briefs Calendar
               </h2>
-              <p className="mt-1 text-sm text-[#64748B]">
+              <p className="mt-1 text-sm text-[var(--tm-64748b)]">
                 All deliverables, every status, plotted by End Date (or Start Date when no End Date) for{" "}
-                <span className="font-medium text-[#0F172A]">
+                <span className="font-medium text-[var(--tm-0f172a)]">
                   {activeCompany.name}
                 </span>
                 .
@@ -337,7 +337,7 @@ export function CalendarClient({
                 <button
                   type="button"
                   onClick={() => setHiddenStatuses(new Set())}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBEAFE] bg-[#EFF6FF] px-3 py-1.5 text-xs font-medium text-[#2563EB]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--tm-dbeafe)] bg-[var(--tm-eff6ff)] px-3 py-1.5 text-xs font-medium text-[var(--tm-2563eb)]"
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   Show all statuses
@@ -348,7 +348,7 @@ export function CalendarClient({
 
           {/* Status legend (click to hide/show a status) */}
           <div className="flex flex-wrap items-center gap-2" aria-label="Statuses shown">
-            <span className="text-xs font-medium text-[#64748B]">Statuses:</span>
+            <span className="text-xs font-medium text-[var(--tm-64748b)]">Statuses:</span>
             {[
               ...(statusCounts.has("__none__")
                 ? [{ id: "__none__", name: "No Status", color: "slate" }]
@@ -365,7 +365,7 @@ export function CalendarClient({
                   title={hidden ? `Show ${st.name}` : `Hide ${st.name}`}
                   className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-opacity ${
                     hidden
-                      ? "border-dashed border-[#CBD5E1] bg-white text-[#94A3B8] line-through opacity-70"
+                      ? "border-dashed border-[var(--tm-cbd5e1)] bg-[var(--tm-surface)] text-[var(--tm-94a3b8)] line-through opacity-70"
                       : getOptionBadgeClasses(st.color)
                   }`}
                 >
@@ -376,28 +376,28 @@ export function CalendarClient({
               );
             })}
             {undatedCount > 0 && (
-              <span className="text-xs text-[#94A3B8]">
+              <span className="text-xs text-[var(--tm-94a3b8)]">
                 · {undatedCount} task{undatedCount === 1 ? "" : "s"} without dates not shown
               </span>
             )}
           </div>
 
           {/* Calendar Controls */}
-          <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-xs sm:p-5">
-            <div className="mb-5 flex flex-col gap-3 border-b border-[#E2E8F0] pb-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="rounded-xl border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] p-4 shadow-xs sm:p-5">
+            <div className="mb-5 flex flex-col gap-3 border-b border-[var(--tm-e2e8f0)] pb-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => navigatePeriod(-1)}
                   aria-label="Previous"
-                  className="rounded-lg border border-[#E2E8F0] bg-white p-1.5 text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+                  className="rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] p-1.5 text-[var(--tm-64748b)] hover:bg-[var(--tm-f8fafc)] hover:text-[var(--tm-0f172a)]"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setCursorDate(new Date())}
-                  className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#0F172A] hover:bg-[#F8FAFC]"
+                  className="rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] px-3 py-1.5 text-xs font-medium text-[var(--tm-0f172a)] hover:bg-[var(--tm-f8fafc)]"
                 >
                   Today
                 </button>
@@ -405,11 +405,11 @@ export function CalendarClient({
                   type="button"
                   onClick={() => navigatePeriod(1)}
                   aria-label="Next"
-                  className="rounded-lg border border-[#E2E8F0] bg-white p-1.5 text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+                  className="rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] p-1.5 text-[var(--tm-64748b)] hover:bg-[var(--tm-f8fafc)] hover:text-[var(--tm-0f172a)]"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
-                <h3 className="ml-2 text-base font-semibold text-[#0F172A]">
+                <h3 className="ml-2 text-base font-semibold text-[var(--tm-0f172a)]">
                   {periodTitle}
                 </h3>
               </div>
@@ -418,7 +418,7 @@ export function CalendarClient({
               <div
                 role="tablist"
                 aria-label="Calendar view"
-                className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-1"
+                className="inline-flex rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-f8fafc)] p-1"
               >
                 {(
                   [
@@ -437,8 +437,8 @@ export function CalendarClient({
                       onClick={() => setViewMode(mode.id)}
                       className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                         active
-                          ? "bg-white text-[#2563EB] shadow-xs ring-1 ring-[#DBEAFE]"
-                          : "text-[#64748B] hover:text-[#0F172A]"
+                          ? "bg-[var(--tm-surface)] text-[var(--tm-2563eb)] shadow-xs ring-1 ring-[var(--tm-dbeafe)]"
+                          : "text-[var(--tm-64748b)] hover:text-[var(--tm-0f172a)]"
                       }`}
                     >
                       {mode.label}
@@ -453,13 +453,13 @@ export function CalendarClient({
                 {Array.from({ length: 14 }).map((_, i) => (
                   <div
                     key={i}
-                    className="h-24 animate-pulse rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]"
+                    className="h-24 animate-pulse rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-f8fafc)]"
                   />
                 ))}
               </div>
             ) : viewMode === "month" ? (
               <div>
-                <div className="mb-2 grid grid-cols-7 gap-1.5 text-center text-xs font-medium text-[#64748B]">
+                <div className="mb-2 grid grid-cols-7 gap-1.5 text-center text-xs font-medium text-[var(--tm-64748b)]">
                   {WEEKDAYS.map((day) => (
                     <div key={day} className="py-1">
                       {day}
@@ -483,26 +483,26 @@ export function CalendarClient({
                         }}
                         className={`min-h-[84px] cursor-pointer rounded-lg border p-1.5 transition-colors sm:min-h-[104px] sm:p-2 ${
                           isToday
-                            ? "border-[#2563EB] bg-[#EFF6FF]/40"
+                            ? "border-[var(--tm-2563eb)] bg-[var(--tm-eff6ff)]/40"
                             : isCurrentMonth
-                              ? "border-[#E2E8F0] bg-white hover:bg-[#F8FAFC]"
-                              : "border-[#E2E8F0]/60 bg-[#F8FAFC]/60 text-[#64748B]"
+                              ? "border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] hover:bg-[var(--tm-f8fafc)]"
+                              : "border-[var(--tm-e2e8f0)]/60 bg-[var(--tm-f8fafc)]/60 text-[var(--tm-64748b)]"
                         }`}
                       >
                         <div className="flex items-center justify-between">
                           <span
                             className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-medium ${
                               isToday
-                                ? "bg-[#2563EB] text-white"
+                                ? "bg-[var(--tm-2563eb)] text-white"
                                 : isCurrentMonth
-                                  ? "text-[#0F172A]"
-                                  : "text-[#64748B]"
+                                  ? "text-[var(--tm-0f172a)]"
+                                  : "text-[var(--tm-64748b)]"
                             }`}
                           >
                             {day.getDate()}
                           </span>
                           {dayTasks.length > 0 && (
-                            <span className="text-[10px] font-medium text-[#2563EB] sm:hidden">
+                            <span className="text-[10px] font-medium text-[var(--tm-2563eb)] sm:hidden">
                               {dayTasks.length}
                             </span>
                           )}
@@ -526,7 +526,7 @@ export function CalendarClient({
                             );
                           })}
                           {dayTasks.length > 3 && (
-                            <p className="px-1 text-[10px] font-medium text-[#64748B]">
+                            <p className="px-1 text-[10px] font-medium text-[var(--tm-64748b)]">
                               +{dayTasks.length - 3} more
                             </p>
                           )}
@@ -548,19 +548,19 @@ export function CalendarClient({
                       key={key}
                       className={`flex min-h-[160px] flex-col rounded-xl border p-3 ${
                         isToday
-                          ? "border-[#2563EB] bg-[#EFF6FF]/35"
-                          : "border-[#E2E8F0] bg-[#F8FAFC]/50"
+                          ? "border-[var(--tm-2563eb)] bg-[var(--tm-eff6ff)]/35"
+                          : "border-[var(--tm-e2e8f0)] bg-[var(--tm-f8fafc)]/50"
                       }`}
                     >
-                      <div className="mb-2.5 flex items-center justify-between border-b border-[#E2E8F0] pb-2">
-                        <span className="text-xs font-medium text-[#64748B]">
+                      <div className="mb-2.5 flex items-center justify-between border-b border-[var(--tm-e2e8f0)] pb-2">
+                        <span className="text-xs font-medium text-[var(--tm-64748b)]">
                           {day.toLocaleDateString("en-US", { weekday: "short" })}
                         </span>
                         <span
                           className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold ${
                             isToday
-                              ? "bg-[#2563EB] text-white"
-                              : "text-[#0F172A]"
+                              ? "bg-[var(--tm-2563eb)] text-white"
+                              : "text-[var(--tm-0f172a)]"
                           }`}
                         >
                           {day.getDate()}
@@ -569,7 +569,7 @@ export function CalendarClient({
 
                       <div className="flex-1 space-y-2">
                         {dayTasks.length === 0 ? (
-                          <p className="text-xs text-[#64748B]/70">
+                          <p className="text-xs text-[var(--tm-64748b)]/70">
                             No briefs
                           </p>
                         ) : (
@@ -583,9 +583,9 @@ export function CalendarClient({
                             return (
                               <div
                                 key={task.id}
-                                className="rounded-lg border border-[#E2E8F0] bg-white p-2 shadow-xs"
+                                className="rounded-lg border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] p-2 shadow-xs"
                               >
-                                <p className="truncate text-xs font-semibold text-[#0F172A]">
+                                <p className="truncate text-xs font-semibold text-[var(--tm-0f172a)]">
                                   {task.deliverable_name}
                                 </p>
                                 <div className="mt-1.5 flex flex-wrap gap-1">
@@ -631,14 +631,14 @@ export function CalendarClient({
 
                   if (dayTasks.length === 0) {
                     return (
-                      <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-6 py-12 text-center">
-                        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB]">
+                      <div className="rounded-xl border border-[var(--tm-e2e8f0)] bg-[var(--tm-f8fafc)] px-6 py-12 text-center">
+                        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--tm-eff6ff)] text-[var(--tm-2563eb)]">
                           <CalendarIcon className="h-5 w-5" />
                         </div>
-                        <p className="mt-3 text-sm font-medium text-[#0F172A]">
+                        <p className="mt-3 text-sm font-medium text-[var(--tm-0f172a)]">
                           No briefs on this date
                         </p>
-                        <p className="mt-1 text-xs text-[#64748B]">
+                        <p className="mt-1 text-xs text-[var(--tm-64748b)]">
                           Briefs with an End Date (or Start Date) on{" "}
                           {cursorDate.toLocaleDateString("en-US", {
                             month: "short",
@@ -665,13 +665,13 @@ export function CalendarClient({
                     return (
                       <div
                         key={task.id}
-                        className="flex flex-col justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-xs sm:flex-row sm:items-center"
+                        className="flex flex-col justify-between gap-3 rounded-xl border border-[var(--tm-e2e8f0)] bg-[var(--tm-surface)] p-4 shadow-xs sm:flex-row sm:items-center"
                       >
                         <div>
-                          <h4 className="text-sm font-semibold text-[#0F172A]">
+                          <h4 className="text-sm font-semibold text-[var(--tm-0f172a)]">
                             {task.deliverable_name}
                           </h4>
-                          <p className="mt-1 text-xs text-[#64748B]">
+                          <p className="mt-1 text-xs text-[var(--tm-64748b)]">
                             {task.start_date
                               ? `Start: ${task.start_date} · `
                               : ""}
